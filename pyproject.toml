@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codexplain"
+version = "0.1.0"
+description = "Efficient code-explanation agent for CS students: AST shingles + MinHash/LSH retrieval + LangChain + open HuggingFace LLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.24",
+  "langchain-core>=0.3",
+  "langchain-huggingface>=0.1",
+  "datasets>=2.18",
+  "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+local = ["transformers>=4.43", "torch>=2.2", "accelerate>=0.30"]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+codexplain = "codexplain.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+codexplain = ["data/*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

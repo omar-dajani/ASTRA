@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+*.pkl
+results/*
+!results/sample_offline/
+.pytest_cache/
