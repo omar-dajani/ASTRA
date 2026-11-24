@@ -1,0 +1,13 @@
+plugin: mbpp-verified-solver
+task: solve-problem
+cases:
+- prompt: 'Solve MBPP problem 11: write a Python function that passes all of the problem''s tests.'
+  arguments:
+    task_id: 11
+- prompt: 'Solve MBPP problem 367: write a Python function that passes all of the problem''s tests.'
+  arguments:
+    task_id: 367
+- prompt: 'Solve MBPP problem 113: write a Python function that passes all of the problem''s tests.'
+  arguments:
+    task_id: 113
+refuse: []

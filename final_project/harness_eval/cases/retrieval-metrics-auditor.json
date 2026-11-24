@@ -1,0 +1,18 @@
+{
+  "_": "step2_single_run.Cases",
+  "plugin": "retrieval-metrics-auditor",
+  "task": "audit-run",
+  "context": "Work the task with the plugin's tools, following the task's instructions, then submit the task's output.",
+  "answer": [
+    {
+      "run_id": "run-01-lsh-ast-t03"
+    },
+    {
+      "run_id": "run-02-lsh-ast-t05"
+    },
+    {
+      "run_id": "run-05-random"
+    }
+  ],
+  "refuse": []
+}

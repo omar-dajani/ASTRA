@@ -1,0 +1,402 @@
+{
+  "plugin_version": "0.1.2",
+  "created": true,
+  "benchmark": {
+    "benchmark_id": "087ea4a3-7118-4960-83fa-677229d3c2ee",
+    "name": "astra",
+    "plugin": {
+      "id": "retrieval-metrics-auditor",
+      "name": "Retrieval Metrics Auditor",
+      "version": "0.1.2",
+      "sha256": "56d3aea9990d76733a3b3ce997e0944f8f809344aa681a768d2a6cbdb6f962dc"
+    },
+    "task_id": "audit-run",
+    "task_kind": "agent",
+    "publisher": {
+      "id": "3sJyqXQBrpAh9QxMkEAxBFAPLsPVHWg5",
+      "name": "Aneesha ",
+      "github": "aneesha2500"
+    },
+    "case_set_id": "938fec86b9e163dc9fc765d73ed84ae30956ed707d8a2ef3c4db6c9dca2de38d",
+    "case_set_digest": "938fec86b9e163dc9fc765d73ed84ae30956ed707d8a2ef3c4db6c9dca2de38d",
+    "digest": "48688cbc738400b4186d608dd5e466b59661fe60e1651c1eac2729ab79631e98",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "endpoint_profile": "openrouter",
+    "providers": [
+      "deepinfra",
+      "nebius"
+    ],
+    "limits": {
+      "cpus": 1,
+      "pids": 256,
+      "memory_mb": 1024,
+      "tmp_bytes": 67108864,
+      "build_files": 100000,
+      "max_cost_usd": 1.5,
+      "wall_time_ms": 600000,
+      "build_wall_ms": 600000,
+      "build_memory_mb": 3072,
+      "build_tmp_bytes": 536870912,
+      "internet_access": true,
+      "max_model_calls": 50,
+      "workspace_bytes": 268435456,
+      "workspace_files": 20000,
+      "build_output_bytes": 1073741824,
+      "max_output_tokens_per_call": 32768
+    },
+    "published_at": "2026-11-23T15:11:18.338Z",
+    "case_count": 3,
+    "answer_count": 3,
+    "refuse_count": 0
+  },
+  "publication": {
+    "name": "astra",
+    "plugin_id": "retrieval-metrics-auditor",
+    "plugin_name": "Retrieval Metrics Auditor",
+    "version": "0.1.2",
+    "package_sha256": "56d3aea9990d76733a3b3ce997e0944f8f809344aa681a768d2a6cbdb6f962dc",
+    "task_id": "audit-run",
+    "task": {
+      "kind": "agent",
+      "description": "Compute a retrieval run's recall, precision, MRR, hit rate, empty rate and latency percentiles",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+          },
+          "queries_total": {
+            "type": "integer",
+            "description": "How many queries the run holds"
+          },
+          "queries_evaluated": {
+            "type": "integer",
+            "description": "How many queries have at least one relevant example"
+          },
+          "recall_at_k": {
+            "type": "number",
+            "description": "A mean or fraction between 0 and 1, rounded to 4 decimals"
+          },
+          "precision_at_k": {
+            "type": "number",
+            "description": "A mean or fraction between 0 and 1, rounded to 4 decimals"
+          },
+          "mrr": {
+            "type": "number",
+            "description": "A mean or fraction between 0 and 1, rounded to 4 decimals"
+          },
+          "hit_rate": {
+            "type": "number",
+            "description": "A mean or fraction between 0 and 1, rounded to 4 decimals"
+          },
+          "empty_rate": {
+            "type": "number",
+            "description": "A mean or fraction between 0 and 1, rounded to 4 decimals"
+          },
+          "latency_p50_ms": {
+            "type": "number",
+            "description": "Milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)"
+          },
+          "latency_p95_ms": {
+            "type": "number",
+            "description": "Milliseconds, exactly one of the run's latency_ms values (nearest-rank percentile)"
+          }
+        },
+        "required": [
+          "run_id",
+          "queries_total",
+          "queries_evaluated",
+          "recall_at_k",
+          "precision_at_k",
+          "mrr",
+          "hit_rate",
+          "empty_rate",
+          "latency_p50_ms",
+          "latency_p95_ms"
+        ],
+        "additionalProperties": false
+      },
+      "tools": [
+        {
+          "name": "list_runs",
+          "description": "List the bundled retrieval runs (run id, retriever, k, number of queries)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "retriever": {
+                "type": "string",
+                "description": "Only runs whose retriever name contains this text; empty for every run"
+              }
+            },
+            "required": [
+              "retriever"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "runs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+                    },
+                    "retriever": {
+                      "type": "string",
+                      "description": "The retriever the run used"
+                    },
+                    "k": {
+                      "type": "integer",
+                      "description": "How many examples each query asked for"
+                    },
+                    "queries": {
+                      "type": "integer",
+                      "description": "How many queries the run holds"
+                    }
+                  },
+                  "required": [
+                    "run_id",
+                    "retriever",
+                    "k",
+                    "queries"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The matching runs, by run id"
+              }
+            },
+            "required": [
+              "runs"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        },
+        {
+          "name": "get_run",
+          "description": "Return one run's queries, each with its retrieved ids, ground-truth relevant ids and latency",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+              }
+            },
+            "required": [
+              "run_id"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+              },
+              "retriever": {
+                "type": "string",
+                "description": "The retriever the run used"
+              },
+              "k": {
+                "type": "integer",
+                "description": "How many examples each query asked for"
+              },
+              "queries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "query_id": {
+                      "type": "string",
+                      "description": "The MBPP query problem, e.g. mbpp-17"
+                    },
+                    "retrieved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The example ids the retriever returned, best first (at most k, may be empty)"
+                    },
+                    "relevant": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The ground-truth relevant example ids (may be empty)"
+                    },
+                    "latency_ms": {
+                      "type": "number",
+                      "description": "The retrieval's latency in milliseconds"
+                    }
+                  },
+                  "required": [
+                    "query_id",
+                    "retrieved",
+                    "relevant",
+                    "latency_ms"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Every query in the run"
+              }
+            },
+            "required": [
+              "run_id",
+              "retriever",
+              "k",
+              "queries"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        },
+        {
+          "name": "score_queries",
+          "description": "Score each query of a run (evaluated, empty, recall, precision, reciprocal rank, hit) and list its latencies sorted ascending",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+              }
+            },
+            "required": [
+              "run_id"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "description": "A run id, as list_runs gives it, e.g. run-01-lsh-ast-t03"
+              },
+              "k": {
+                "type": "integer",
+                "description": "How many examples each query asked for"
+              },
+              "queries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "query_id": {
+                      "type": "string",
+                      "description": "The MBPP query problem, e.g. mbpp-17"
+                    },
+                    "evaluated": {
+                      "type": "boolean",
+                      "description": "Whether the query has at least one relevant example"
+                    },
+                    "empty": {
+                      "type": "boolean",
+                      "description": "Whether the query retrieved nothing"
+                    },
+                    "recall": {
+                      "type": "number",
+                      "description": "|retrieved[:k] \u2229 relevant| / |relevant|, to 6 decimals (0 when not evaluated)"
+                    },
+                    "precision": {
+                      "type": "number",
+                      "description": "|retrieved[:k] \u2229 relevant| / k, to 6 decimals (0 when not evaluated)"
+                    },
+                    "reciprocal_rank": {
+                      "type": "number",
+                      "description": "1 / rank of the first relevant retrieved example, to 6 decimals (0 when none, or not evaluated)"
+                    },
+                    "hit": {
+                      "type": "boolean",
+                      "description": "Whether at least one relevant example was retrieved"
+                    }
+                  },
+                  "required": [
+                    "query_id",
+                    "evaluated",
+                    "empty",
+                    "recall",
+                    "precision",
+                    "reciprocal_rank",
+                    "hit"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "One score row per query, in the run's order"
+              },
+              "latencies_sorted_ms": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Every query's latency_ms, sorted ascending"
+              }
+            },
+            "required": [
+              "run_id",
+              "k",
+              "queries",
+              "latencies_sorted_ms"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        }
+      ],
+      "egress_hosts": []
+    },
+    "cases": [
+      {
+        "case_id": "retrieval-metrics-auditor-01",
+        "kind": "answer",
+        "prompt": "Audit the retrieval run run-01-lsh-ast-t03: recompute its metrics and report any that are wrong.",
+        "arguments": {
+          "run_id": "run-01-lsh-ast-t03"
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "retrieval-metrics-auditor-02",
+        "kind": "answer",
+        "prompt": "Audit the retrieval run run-02-lsh-ast-t05: recompute its metrics and report any that are wrong.",
+        "arguments": {
+          "run_id": "run-02-lsh-ast-t05"
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "retrieval-metrics-auditor-03",
+        "kind": "answer",
+        "prompt": "Audit the retrieval run run-05-random: recompute its metrics and report any that are wrong.",
+        "arguments": {
+          "run_id": "run-05-random"
+        },
+        "fixtures": null,
+        "expected_error": null
+      }
+    ],
+    "limits": {}
+  }
+}

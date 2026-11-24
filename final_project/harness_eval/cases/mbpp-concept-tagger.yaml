@@ -1,0 +1,26 @@
+plugin: mbpp-concept-tagger
+task: tag-concepts
+cases:
+- prompt: Tag the programming concepts of the MBPP problems with task ids 11, 40, 173, 367, 400.
+  arguments:
+    task_ids:
+    - 11
+    - 40
+    - 173
+    - 367
+    - 400
+- prompt: Tag the programming concepts of the MBPP problems with task ids 17, 95, 120.
+  arguments:
+    task_ids:
+    - 17
+    - 95
+    - 120
+- prompt: Tag the programming concepts of the MBPP problems with task ids 28, 31, 39, 61, 67.
+  arguments:
+    task_ids:
+    - 28
+    - 31
+    - 39
+    - 61
+    - 67
+refuse: []

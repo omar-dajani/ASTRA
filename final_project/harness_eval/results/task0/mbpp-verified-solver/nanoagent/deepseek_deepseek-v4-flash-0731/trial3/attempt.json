@@ -1,0 +1,81 @@
+{
+  "attempt_id": "d27b02e1-90ee-4ff8-93f1-e86822e6945e",
+  "run_id": "7758c0d8-1031-4d8d-99a2-acc243481929",
+  "case_id": "mbpp-verified-solver-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "answered",
+    "reason": null
+  },
+  "verdict": "pass",
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": {
+    "status": "complete",
+    "reasons": [],
+    "redacted": [],
+    "rejected": [],
+    "truncated": [],
+    "loss_reasons": [],
+    "missing_sources": [],
+    "expected_sources": [
+      "worker",
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "observed_sources": [
+      "gateway",
+      "harness",
+      "process",
+      "tool_broker",
+      "worker"
+    ],
+    "collector_complete": true
+  },
+  "metrics": {
+    "cpu_ns": 2107683207,
+    "elapsed_ms": 19251,
+    "elapsed_ns": 19250760625,
+    "model_calls": 4,
+    "estimated_ns": 75715596209,
+    "input_tokens": 5531,
+    "total_tokens": 6209,
+    "missing_calls": {
+      "input": 0,
+      "total": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "no_request_ns": 13625596209,
+    "output_tokens": 678,
+    "timing_method": {
+      "id": "rush-timing/1",
+      "clock_tolerance_ns": 1000000,
+      "reference_tokens_per_second": 100
+    },
+    "usage_complete": true,
+    "outside_waits_ns": null,
+    "cache_read_tokens": 4352,
+    "cache_write_tokens": 0,
+    "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+  },
+  "sealed": true,
+  "final_cursor": 31,
+  "high_water_cursor": 31,
+  "cancel_requested": false,
+  "created_at": "2026-11-21T22:24:35.454Z",
+  "claimed_at": "2026-11-21T22:24:35.584Z",
+  "finalized_at": "2026-11-21T22:25:06.538Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": "da8ae614921a365e22b82c19c9513a8b798da2333947a9f3ce6355272a630e6a",
+  "prompt": {
+    "system": "You work one task with the MBPP Verified Solver plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Write a Python solution to an MBPP problem that passes its official tests.\nCall get_problem with the task_id to read the problem statement, the entry-point function name and the assert tests.\nWrite Python code that defines the entry-point function (with any helpers or imports it needs) so that every assert holds. Do not hard-code the test values; solve the problem as stated.\nCall run_tests with the task_id and your code. If any assert fails, read the errors, fix the code and call run_tests again.\nWhen run_tests reports all_passed true, submit the task_id and exactly the code of that passing call, character for character. Code that was never run, or was changed after its passing run, fails verification.\n\nWhen the task is done, call submit with its result.",
+    "user": "Task input:\n{\n  \"task_id\": 11\n}",
+    "sha256": "d145b2d85f563111731ccb04edcb9fd4d4ea092708a5964315f233c607387a89"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "attempt_id": "be123986-24f6-4b03-9faf-8530ccfbded3",
+  "run_id": "0df30030-ca17-47ae-b706-57ef771714d5",
+  "case_id": "mbpp-concept-tagger-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "answered",
+    "reason": null
+  },
+  "verdict": "pass",
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": {
+    "status": "complete",
+    "reasons": [],
+    "redacted": [],
+    "rejected": [],
+    "truncated": [],
+    "loss_reasons": [],
+    "missing_sources": [],
+    "expected_sources": [
+      "worker",
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "observed_sources": [
+      "gateway",
+      "harness",
+      "process",
+      "tool_broker",
+      "worker"
+    ],
+    "collector_complete": true
+  },
+  "metrics": {
+    "cpu_ns": 2294991749,
+    "elapsed_ms": 20431,
+    "elapsed_ns": 20430634541,
+    "model_calls": 3,
+    "estimated_ns": 75747185750,
+    "input_tokens": 5154,
+    "total_tokens": 6168,
+    "missing_calls": {
+      "input": 0,
+      "total": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "no_request_ns": 14067185750,
+    "output_tokens": 1014,
+    "timing_method": {
+      "id": "rush-timing/1",
+      "clock_tolerance_ns": 1000000,
+      "reference_tokens_per_second": 100
+    },
+    "usage_complete": true,
+    "outside_waits_ns": null,
+    "cache_read_tokens": 2304,
+    "cache_write_tokens": 0,
+    "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+  },
+  "sealed": true,
+  "final_cursor": 34,
+  "high_water_cursor": 34,
+  "cancel_requested": false,
+  "created_at": "2026-11-20T19:56:52.681Z",
+  "claimed_at": "2026-11-20T19:56:52.822Z",
+  "finalized_at": "2026-11-20T19:57:43.295Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": "1acd5aefa6b440c9ee9f229c1a35b9e78e3f59f68cbfeff9e0852131bbf2c5e0",
+  "prompt": {
+    "system": "You work one task with the MBPP Concept Tagger plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Label MBPP solutions with the programming concepts they use, by fixed syntactic rules.\nFor each task id, call get_snippet and read its code. Label it with every concept whose rule the code meets, and no other:\n- loop: a for or while statement (comprehensions do not count).\n- comprehension: a list, set or dict comprehension, or a generator expression.\n- conditional: an if/elif statement or a conditional expression `a if c else b` (an if clause inside a comprehension does not count).\n- recursion: a function that calls itself by its plain name inside its own def (self.name(...) does not count).\n- dict_or_set: a dict or set literal ({}, {k: v}, {a, b}), a dict or set comprehension, or a call to dict, set, frozenset, Counter, defaultdict or OrderedDict (also as an attribute, e.g. collections.Counter).\n- lambda: a lambda expression.\n- regex: the code imports the re module (import re, import re as x, or from re import ...).\n- class_def: a class statement.\n- exception: a try or raise statement.\n- import: any import or from ... import statement.\nA snippet may meet none of the rules; then its concepts list is empty.\nSubmit one label per task id, in the order given, each concept at most once.\n\nWhen the task is done, call submit with its result.",
+    "user": "Task input:\n{\n  \"task_ids\": [\n    11,\n    40,\n    173,\n    367,\n    400\n  ]\n}",
+    "sha256": "7f45e85518d81aec28428e1c671860a45c025c0d6b52d6d4cd9d71e65e49cdc3"
+  }
+}

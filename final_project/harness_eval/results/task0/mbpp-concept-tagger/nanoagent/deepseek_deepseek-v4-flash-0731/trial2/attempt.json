@@ -1,0 +1,93 @@
+{
+  "attempt_id": "334b5e61-2a09-47e6-a059-6861ffe9c049",
+  "run_id": "1942789c-abfb-4dcb-89cf-a21ace927c01",
+  "case_id": "mbpp-concept-tagger-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "execution_failed",
+    "reason": "case_failed: the model could not make task tag-concepts's input from the request: the answer to 'tag-concepts' was cut off at the token limit"
+  },
+  "verdict": null,
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": {
+    "status": "partial",
+    "reasons": [
+      "expected source gateway recorded nothing",
+      "expected source process recorded nothing",
+      "expected source tool_broker recorded nothing",
+      "the case did not quiesce",
+      "process collector health was not recorded"
+    ],
+    "redacted": [],
+    "rejected": [],
+    "truncated": [],
+    "loss_reasons": [],
+    "missing_sources": [
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "expected_sources": [
+      "worker",
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "observed_sources": [
+      "worker"
+    ],
+    "collector_complete": null
+  },
+  "metrics": {
+    "cpu_ns": null,
+    "elapsed_ms": null,
+    "elapsed_ns": null,
+    "model_calls": 0,
+    "estimated_ns": null,
+    "input_tokens": 0,
+    "total_tokens": 0,
+    "missing_calls": {
+      "input": 0,
+      "total": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "no_request_ns": null,
+    "output_tokens": 0,
+    "timing_method": {
+      "id": "rush-timing/1",
+      "clock_tolerance_ns": 1000000,
+      "reference_tokens_per_second": 100
+    },
+    "cpu_ns_unknown": "case launch or quiescence was not recorded",
+    "usage_complete": true,
+    "outside_waits_ns": null,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "elapsed_ms_unknown": "case launch or quiescence was not recorded",
+    "elapsed_ns_unknown": "case launch or quiescence was not recorded",
+    "timing_unavailable": "case launch or quiescence was not recorded",
+    "estimated_ns_unknown": "case launch or quiescence was not recorded",
+    "no_request_ns_unknown": "case launch or quiescence was not recorded",
+    "outside_waits_ns_unknown": "case launch or quiescence was not recorded"
+  },
+  "sealed": true,
+  "final_cursor": 1,
+  "high_water_cursor": 1,
+  "cancel_requested": false,
+  "created_at": "2026-11-21T22:21:35.305Z",
+  "claimed_at": "2026-11-21T22:21:35.438Z",
+  "finalized_at": "2026-11-21T22:22:07.130Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": null,
+  "prompt": {
+    "system": null,
+    "user": null,
+    "sha256": null
+  }
+}

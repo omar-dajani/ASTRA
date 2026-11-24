@@ -1,0 +1,32 @@
+{
+  "attempt_id": "6cf9156f-fa3d-42cd-bf7b-a8b428c8f9bd",
+  "run_id": "a33fd7c0-a6c2-4b66-ab76-0881c2eb8efc",
+  "case_id": "mbpp-verified-solver-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "interrupted",
+    "reason": null
+  },
+  "verdict": null,
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": null,
+  "metrics": null,
+  "sealed": true,
+  "final_cursor": 1,
+  "high_water_cursor": 1,
+  "cancel_requested": false,
+  "created_at": "2026-11-20T19:59:47.615Z",
+  "claimed_at": "2026-11-20T19:59:47.758Z",
+  "finalized_at": "2026-11-20T20:01:03.280Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": null,
+  "prompt": {
+    "system": null,
+    "user": null,
+    "sha256": null
+  }
+}

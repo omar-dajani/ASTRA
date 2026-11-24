@@ -1,0 +1,55 @@
+═══ 2026-11-24T15:55:59+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/mbpp-verified-solver/configs/trial3.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/mbpp-verified-solver/trial3 ═══
+queued run 77a1bd0f-2a93-4cd0-8392-a282a0fc256a: rush astra --variant base on astra
+queued run ee47d71d-7ceb-4978-aa07-d20604151e0f: rush astra --variant stop on astra
+queued run 3af93f85-fe43-4a67-a1d4-22373c9a31d4: rush astra --variant minhash on astra
+Run 77a1bd0f-2a93-4cd0-8392-a282a0fc256a (complete): rush astra --variant base on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 31,676
+  input tokens: 29,498
+  output tokens: 2,178
+  cache-read tokens: 20,992
+  cache-write tokens: 0
+  elapsed time: 84.642 s
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: pass (answered)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)
+Run ee47d71d-7ceb-4978-aa07-d20604151e0f (complete): rush astra --variant stop on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 32,706
+  input tokens: 30,592
+  output tokens: 2,114
+  cache-read tokens: 22,272
+  cache-write tokens: 0
+  elapsed time: 81.854 s
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: pass (answered)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)
+Run 3af93f85-fe43-4a67-a1d4-22373c9a31d4 (complete): rush astra --variant minhash on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 35,575
+  input tokens: 33,587
+  output tokens: 1,988
+  cache-read tokens: 26,880
+  cache-write tokens: 0
+  elapsed time: 93.270 s
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: pass (answered)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)

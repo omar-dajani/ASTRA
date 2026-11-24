@@ -1,0 +1,10 @@
+{
+  "attempt_id": "5cf5cedb-2a59-4ca4-8da3-08cf20ed4aa4",
+  "calls": [],
+  "totals": {
+    "calls": 0,
+    "reserved_usd": 0,
+    "settled_usd": 0,
+    "uncertain_calls": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "attempt_id": "63481f22-a8c9-4ee2-b39a-f5cb551d5f5b",
+  "run_id": "074ee7d4-a5f7-4034-ad96-e73f3360ccca",
+  "case_id": "prompt-context-packer-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "answered",
+    "reason": null
+  },
+  "verdict": "pass",
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": {
+    "status": "complete",
+    "reasons": [],
+    "redacted": [],
+    "rejected": [],
+    "truncated": [],
+    "loss_reasons": [],
+    "missing_sources": [],
+    "expected_sources": [
+      "worker",
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "observed_sources": [
+      "gateway",
+      "harness",
+      "process",
+      "tool_broker",
+      "worker"
+    ],
+    "collector_complete": true
+  },
+  "metrics": {
+    "cpu_ns": 2097395166,
+    "elapsed_ms": 19594,
+    "elapsed_ns": 19594314542,
+    "model_calls": 4,
+    "estimated_ns": 116629343668,
+    "input_tokens": 8954,
+    "total_tokens": 10546,
+    "missing_calls": {
+      "input": 0,
+      "total": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "no_request_ns": 11169343668,
+    "output_tokens": 1592,
+    "timing_method": {
+      "id": "rush-timing/1",
+      "clock_tolerance_ns": 1000000,
+      "reference_tokens_per_second": 100
+    },
+    "usage_complete": true,
+    "outside_waits_ns": null,
+    "cache_read_tokens": 3584,
+    "cache_write_tokens": 0,
+    "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+  },
+  "sealed": true,
+  "final_cursor": 31,
+  "high_water_cursor": 31,
+  "cancel_requested": false,
+  "created_at": "2026-11-21T22:26:51.044Z",
+  "claimed_at": "2026-11-21T22:26:51.178Z",
+  "finalized_at": "2026-11-21T22:27:32.415Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": "ee190867e2560e6642602fbb661204352aaebc05cc67ef1b40aaaaa56556d47d",
+  "prompt": {
+    "system": "You work one task with the Prompt Context Packer plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Choose which retrieved examples go into an explanation prompt to get the most similarity within a token budget.\nCall list_candidates with the query_id and skill_level. The prompt may have at most budget_tokens tokens; with no examples it has base_tokens, and each example adds its tokens.\nChoose a set of candidates that maximises the sum of their similarities, subject to: each at most once, each with similarity at least min_similarity, and base_tokens plus the chosen examples' tokens at most budget_tokens. Adding the most similar examples first is not always best; compare combinations.\nOrder the chosen examples most similar first (ties by example_id), call render_prompt with them in that order, and check that within_budget is true.\nSubmit the query_id, the skill_level, the example_ids in that order, and the path, total_tokens and similarity_sum exactly as your last render_prompt call returned them.\n\nWhen the task is done, call submit with its result.",
+    "user": "Task input:\n{\n  \"query_id\": \"q02\",\n  \"skill_level\": \"beginner\"\n}",
+    "sha256": "b56133121d8f782d214a1ee2819984d2f1449c764bc876b5d5889bb4a9516c97"
+  }
+}

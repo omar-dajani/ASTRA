@@ -1,0 +1,63 @@
+═══ 2026-11-22T20:02:08+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/configs/step2_submit_run.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/retrieval-metrics-auditor/deepseek_deepseek-v4-flash-0731/nanoagent-base/trial1 -- source=/Users/aneeshanayak/Documents/final-project/harness_eval/build/nanoagent-base.zip plugin=retrieval-metrics-auditor plugin_version=0.1.2 benchmark=astra-deepseek_deepseek-v4-flash-0731 policy=task_tools idempotency_key=astra-retrieval-metrics-auditor-deepseek_deepseek-v4-flash-0731-nanoagent-base-t1 follow=true ═══
+harness nanoagent-base@89e4e4bed61b (dialects chat_completions) on astra-deepseek_deepseek-v4-flash-0731 (retrieval-metrics-auditor @ 0.1.2)
+Effective configuration
+  benchmark: astra-deepseek_deepseek-v4-flash-0731 (68ce2ddd-d415-4dd4-9ebb-e1bee65f0564)
+  policy: task_tools
+  prompt: benchmark (instructions, 1158 characters)
+  limits:
+    cpus: 1
+    pids: 256
+    memory_mb: 1024
+    tmp_bytes: 67108864
+    build_files: 100000
+    max_cost_usd: 1.5
+    wall_time_ms: 600000
+    build_wall_ms: 600000
+    build_memory_mb: 3072
+    build_tmp_bytes: 536870912
+    internet_access: True
+    max_model_calls: 50
+    workspace_bytes: 268435456
+    workspace_files: 20000
+    build_output_bytes: 1073741824
+    max_output_tokens_per_call: 4096
+  internet access: on, so model calls that bypass the gateway are unverified
+Cases (3): retrieval-metrics-auditor-01, retrieval-metrics-auditor-02, retrieval-metrics-auditor-03
+queued run af45dda3-84ad-4d58-aca2-b7adbd925406
+Run af45dda3-84ad-4d58-aca2-b7adbd925406 (complete): nanoagent-base@89e4e4bed61b on astra-deepseek_deepseek-v4-flash-0731 (retrieval-metrics-auditor @ 0.1.2)
+Effective configuration
+  benchmark: astra-deepseek_deepseek-v4-flash-0731 (68ce2ddd-d415-4dd4-9ebb-e1bee65f0564)
+  policy: task_tools
+  prompt: benchmark (instructions, 1158 characters)
+  limits:
+    cpus: 1
+    pids: 256
+    memory_mb: 1024
+    tmp_bytes: 67108864
+    build_files: 100000
+    max_cost_usd: 1.5
+    wall_time_ms: 600000
+    build_wall_ms: 600000
+    build_memory_mb: 3072
+    build_tmp_bytes: 536870912
+    internet_access: True
+    max_model_calls: 50
+    workspace_bytes: 268435456
+    workspace_files: 20000
+    build_output_bytes: 1073741824
+    max_output_tokens_per_call: 4096
+  internet access: on, so model calls that bypass the gateway are unverified
+Cases (3): retrieval-metrics-auditor-01, retrieval-metrics-auditor-02, retrieval-metrics-auditor-03
+Primary metrics
+  total tokens: 26,153
+  input tokens: 22,589
+  output tokens: 3,564
+  cache-read tokens: 13,312
+  cache-write tokens: 0
+  elapsed time: 58.492 s
+Verdicts
+  retrieval-metrics-auditor-01 #1: pass (answered)
+  retrieval-metrics-auditor-02 #1: fail (answered)
+  retrieval-metrics-auditor-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)

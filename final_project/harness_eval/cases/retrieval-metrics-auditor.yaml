@@ -1,0 +1,13 @@
+plugin: retrieval-metrics-auditor
+task: audit-run
+cases:
+- prompt: 'Audit the retrieval run run-01-lsh-ast-t03: recompute its metrics and report any that are wrong.'
+  arguments:
+    run_id: run-01-lsh-ast-t03
+- prompt: 'Audit the retrieval run run-02-lsh-ast-t05: recompute its metrics and report any that are wrong.'
+  arguments:
+    run_id: run-02-lsh-ast-t05
+- prompt: 'Audit the retrieval run run-05-random: recompute its metrics and report any that are wrong.'
+  arguments:
+    run_id: run-05-random
+refuse: []

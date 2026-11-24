@@ -1,0 +1,18 @@
+{
+  "_": "step2_single_run.Cases",
+  "plugin": "mbpp-verified-solver",
+  "task": "solve-problem",
+  "context": "Work the task with the plugin's tools, following the task's instructions, then submit the task's output.",
+  "answer": [
+    {
+      "task_id": 11
+    },
+    {
+      "task_id": 367
+    },
+    {
+      "task_id": 113
+    }
+  ],
+  "refuse": []
+}

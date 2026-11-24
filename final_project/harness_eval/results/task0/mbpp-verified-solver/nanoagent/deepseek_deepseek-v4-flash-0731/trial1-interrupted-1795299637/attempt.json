@@ -1,0 +1,32 @@
+{
+  "attempt_id": "32cbd612-b327-441b-8eb1-ff3571ae4ccb",
+  "run_id": "cb91b88d-1491-4a55-9286-d2263d620fc8",
+  "case_id": "mbpp-verified-solver-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "interrupted",
+    "reason": null
+  },
+  "verdict": null,
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": null,
+  "metrics": null,
+  "sealed": true,
+  "final_cursor": 26,
+  "high_water_cursor": 26,
+  "cancel_requested": false,
+  "created_at": "2026-11-20T19:54:27.072Z",
+  "claimed_at": "2026-11-20T19:54:27.214Z",
+  "finalized_at": "2026-11-20T19:56:43.876Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": "da8ae614921a365e22b82c19c9513a8b798da2333947a9f3ce6355272a630e6a",
+  "prompt": {
+    "system": "You work one task with the MBPP Verified Solver plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Write a Python solution to an MBPP problem that passes its official tests.\nCall get_problem with the task_id to read the problem statement, the entry-point function name and the assert tests.\nWrite Python code that defines the entry-point function (with any helpers or imports it needs) so that every assert holds. Do not hard-code the test values; solve the problem as stated.\nCall run_tests with the task_id and your code. If any assert fails, read the errors, fix the code and call run_tests again.\nWhen run_tests reports all_passed true, submit the task_id and exactly the code of that passing call, character for character. Code that was never run, or was changed after its passing run, fails verification.\n\nWhen the task is done, call submit with its result.",
+    "user": "Task input:\n{\n  \"task_id\": 11\n}",
+    "sha256": "d145b2d85f563111731ccb04edcb9fd4d4ea092708a5964315f233c607387a89"
+  }
+}

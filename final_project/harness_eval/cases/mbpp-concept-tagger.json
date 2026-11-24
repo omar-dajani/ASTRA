@@ -1,0 +1,34 @@
+{
+  "_": "step2_single_run.Cases",
+  "plugin": "mbpp-concept-tagger",
+  "task": "tag-concepts",
+  "context": "Work the task with the plugin's tools, following the task's instructions, then submit the task's output.",
+  "answer": [
+    {
+      "task_ids": [
+        11,
+        40,
+        173,
+        367,
+        400
+      ]
+    },
+    {
+      "task_ids": [
+        17,
+        95,
+        120
+      ]
+    },
+    {
+      "task_ids": [
+        28,
+        31,
+        39,
+        61,
+        67
+      ]
+    }
+  ],
+  "refuse": []
+}

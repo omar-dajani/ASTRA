@@ -1,0 +1,67 @@
+{
+  "attempt_id": "2cf928ae-e82f-4578-a2d3-1ca6dd241102",
+  "calls": [
+    {
+      "call_id": "17ae2cb2-8499-468b-9f8b-4016e3fbda3a",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0022963,
+        "cost_usd": 4.585e-05,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:20:14.056Z",
+        "settled_at": "2026-11-21T22:20:15.807Z"
+      },
+      "accounting": null
+    },
+    {
+      "call_id": "2aa9e2d3-aff6-4d34-aa2a-a77654c5b98f",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0023682,
+        "cost_usd": 9.524e-05,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:20:16.911Z",
+        "settled_at": "2026-11-21T22:20:20.606Z"
+      },
+      "accounting": null
+    },
+    {
+      "call_id": "4b9b7a9c-d0e7-4dcf-baee-f2ebb290fea8",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0026573,
+        "cost_usd": 6.149e-05,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:20:21.790Z",
+        "settled_at": "2026-11-21T22:20:23.383Z"
+      },
+      "accounting": null
+    },
+    {
+      "call_id": "3991ebcd-54eb-4845-b815-3996adbeb976",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.002713,
+        "cost_usd": 5.41e-05,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:20:23.362Z",
+        "settled_at": "2026-11-21T22:20:24.681Z"
+      },
+      "accounting": null
+    }
+  ],
+  "totals": {
+    "calls": 4,
+    "reserved_usd": 0,
+    "settled_usd": 0.00025668,
+    "uncertain_calls": 0
+  }
+}

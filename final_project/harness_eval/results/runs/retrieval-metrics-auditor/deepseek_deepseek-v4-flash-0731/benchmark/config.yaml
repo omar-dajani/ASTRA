@@ -1,0 +1,34 @@
+_ > step1_publish_benchmark.PublishConfig:
+server > nanoagent.uploaded.client.ServerConfig:
+  base_url: https://rush-lab.org
+  workspace_id: qsicB5hMcRxdFG3km2ix3FSSIDhgslIa
+  token_env: RUSH_SESSION_TOKEN
+cases: /Users/aneeshanayak/Documents/final-project/harness_eval/cases/retrieval-metrics-auditor.json
+plugin_version: 0.1.2
+name: astra-deepseek_deepseek-v4-flash-0731
+model: deepseek/deepseek-v4-flash-0731
+endpoint_profile: openrouter
+limits > step1_publish_benchmark.Limits:
+  wall_time_ms: null
+  max_model_calls: null
+  max_output_tokens_per_call: null
+  max_cost_usd: null
+  internet_access: null
+  cpus: null
+  memory_mb: null
+  pids: null
+  workspace_bytes: null
+  workspace_files: null
+  tmp_bytes: null
+  build_wall_ms: null
+  build_memory_mb: null
+  build_output_bytes: null
+  build_files: null
+  build_tmp_bytes: null
+coding_template: null
+task_instructions: null
+plugin_source: market
+folder: null
+sha256: null
+timeout: 900.0
+sync_timeout: 600.0

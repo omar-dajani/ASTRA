@@ -1,0 +1,81 @@
+{
+  "attempt_id": "947893a4-d6c3-4bd2-92af-851683b02b57",
+  "run_id": "5f46493f-5916-449c-839c-3baa9d37bb07",
+  "case_id": "llm-trace-auditor-01",
+  "attempt_no": 1,
+  "rerun_of": null,
+  "state": "final",
+  "execution": {
+    "status": "answered",
+    "reason": null
+  },
+  "verdict": "pass",
+  "explanation": null,
+  "verifier_error": null,
+  "coverage": {
+    "status": "complete",
+    "reasons": [],
+    "redacted": [],
+    "rejected": [],
+    "truncated": [],
+    "loss_reasons": [],
+    "missing_sources": [],
+    "expected_sources": [
+      "worker",
+      "gateway",
+      "process",
+      "tool_broker"
+    ],
+    "observed_sources": [
+      "gateway",
+      "harness",
+      "process",
+      "tool_broker",
+      "worker"
+    ],
+    "collector_complete": true
+  },
+  "metrics": {
+    "cpu_ns": 2628082457,
+    "elapsed_ms": 19854,
+    "elapsed_ns": 19853744125,
+    "model_calls": 3,
+    "estimated_ns": 118862781750,
+    "input_tokens": 8758,
+    "total_tokens": 10813,
+    "missing_calls": {
+      "input": 0,
+      "total": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    },
+    "no_request_ns": 10732781750,
+    "output_tokens": 2055,
+    "timing_method": {
+      "id": "rush-timing/1",
+      "clock_tolerance_ns": 1000000,
+      "reference_tokens_per_second": 100
+    },
+    "usage_complete": true,
+    "outside_waits_ns": null,
+    "cache_read_tokens": 1024,
+    "cache_write_tokens": 0,
+    "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+  },
+  "sealed": true,
+  "final_cursor": 28,
+  "high_water_cursor": 28,
+  "cancel_requested": false,
+  "created_at": "2026-11-20T19:58:54.880Z",
+  "claimed_at": "2026-11-20T19:58:55.018Z",
+  "finalized_at": "2026-11-20T19:59:41.357Z",
+  "workspace": null,
+  "kind": "answer",
+  "content_digest": "e2125a4cf0a604a52b894daa875d7dbde3d280680615902a89cc9da4e4425a21",
+  "prompt": {
+    "system": "You work one task with the LLM Trace Auditor plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Audit a LangChain run trace's latency, LLM calls, failures, tokens, cost and critical path.\nCall get_trace with the trace_id (list_traces shows the trace ids). The runs form a tree through parent_id; they are listed by id, not in tree order. Work out:\n- root_run_id: the run whose parent_id is null.\n- run_count: the number of runs.\n- total_latency_ms: the root's end_ms minus its start_ms.\n- llm_calls: the number of runs with run_type llm, failed ones included.\n- failed_run_ids: the ids of every run (any type) with status error, sorted.\n- prompt_tokens and completion_tokens: summed over every llm run.\n- cost_usd: the sum over llm runs of prompt_tokens * input_per_million / 1000000 + completion_tokens * output_per_million / 1000000, using the price of the run's model from the trace's prices, rounded to 6 decimals.\n- slowest_llm_run_id: the llm run with the largest end_ms - start_ms; on a tie, the smallest id.\n- critical_path: start at the root and repeatedly step to the child with the largest end_ms (on a tie, the smallest id) until a run with no children; list every id on the way, root first.\n- max_depth: the largest depth of any run, the root being depth 0 and a child one deeper than its parent.\nThen submit the trace_id and these values.\n\nWhen the task is done, call submit with its result.",
+    "user": "Task input:\n{\n  \"trace_id\": \"trace-05-judge\"\n}",
+    "sha256": "3754ea1e5275b263c38d8b835bae802eee7fbc7b571445ab6a644c99526be52c"
+  }
+}

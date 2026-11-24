@@ -1,0 +1,13 @@
+plugin: llm-trace-auditor
+task: audit-trace
+cases:
+- prompt: Audit the LLM trace trace-02-retry and report the problems in it.
+  arguments:
+    trace_id: trace-02-retry
+- prompt: Audit the LLM trace trace-05-judge and report the problems in it.
+  arguments:
+    trace_id: trace-05-judge
+- prompt: Audit the LLM trace trace-08-tie and report the problems in it.
+  arguments:
+    trace_id: trace-08-tie
+refuse: []

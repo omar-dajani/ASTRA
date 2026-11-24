@@ -1,0 +1,60 @@
+═══ 2026-11-24T14:39:12+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/mbpp-verified-solver/configs/trial1.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/mbpp-verified-solver/trial1 ═══
+replayed run 03aef8cc-9e6e-4a99-ab11-ea95020204ef: rush astra --variant base on astra
+replayed run c7915fe9-3cf8-40d9-884c-1109770c9784: rush astra --variant stop on astra
+replayed run 57e8018e-5297-4190-ad83-35f8430333b2: rush astra --variant minhash on astra
+Run 03aef8cc-9e6e-4a99-ab11-ea95020204ef (complete): rush astra --variant base on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 29,129
+  input tokens: 27,078
+  output tokens: 2,051
+  cache-read tokens: 13,824
+  cache-write tokens: 0
+  elapsed time: 79.202 s
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: pass (answered)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)
+Run c7915fe9-3cf8-40d9-884c-1109770c9784 (complete): rush astra --variant stop on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 15,296 known, 1 attempt did not report it
+  input tokens: 14,321 known, 1 attempt did not report it
+  output tokens: 975 known, 1 attempt did not report it
+  cache-read tokens: 11,776 known, 1 attempt did not report it
+  cache-write tokens: 0 known, 1 attempt did not report it
+  elapsed time: 50.148 s known, 1 attempt did not report it
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: - (worker_error)
+  mbpp-verified-solver-02 #2: - (worker_error)
+  mbpp-verified-solver-02 #3: - (worker_error)
+  mbpp-verified-solver-03 #1: - (worker_error)
+  mbpp-verified-solver-03 #2: pass (answered)
+Score (passed cases over scored cases)
+  unavailable (worker_error) (2 of 2 scored, 1 unscored of 3)
+Run 57e8018e-5297-4190-ad83-35f8430333b2 (complete): rush astra --variant minhash on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 22,254 known, 2 attempts did not report it
+  input tokens: 20,978 known, 2 attempts did not report it
+  output tokens: 1,276 known, 2 attempts did not report it
+  cache-read tokens: 14,336 known, 2 attempts did not report it
+  cache-write tokens: 0 known, 2 attempts did not report it
+  elapsed time: 74.663 s known, 1 attempt did not report it
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: - (worker_error)
+  mbpp-verified-solver-02 #2: - (worker_error)
+  mbpp-verified-solver-02 #3: - (worker_error)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  unavailable (worker_error) (2 of 2 scored, 1 unscored of 3)

@@ -1,0 +1,117 @@
+{
+  "attempt_id": "a0e1e665-7425-4e33-b3c3-733f2040c0c2",
+  "calls": [
+    {
+      "call_id": "2d61d1d7-d1b2-42e1-9f62-3efc3112c285",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0024831,
+        "cost_usd": 7.581e-05,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:23:29.742Z",
+        "settled_at": "2026-11-21T22:23:31.318Z"
+      },
+      "accounting": {
+        "version": 1,
+        "record": {
+          "cost_usd": 7.5812e-05,
+          "generation": {
+            "id": "gen-1795299810-eEOcnzSrPZYMWuRt1UbG",
+            "model": "deepseek/deepseek-v4-flash-20260731",
+            "usage": 7.5812e-05,
+            "app_id": null,
+            "origin": "",
+            "router": null,
+            "is_byok": false,
+            "latency": 487,
+            "api_type": "completions",
+            "streamed": true,
+            "cancelled": false,
+            "preset_id": null,
+            "created_at": "2026-11-21T22:23:30.239Z",
+            "request_id": "req-1795299810-GchVmOrIOPPCtgLYkjGg",
+            "session_id": null,
+            "total_cost": 7.5812e-05,
+            "user_agent": "python-httpx/0.28.1",
+            "data_region": "global",
+            "num_fetches": null,
+            "upstream_id": "as-mwwn2c0qeb",
+            "http_referer": null,
+            "service_tier": null,
+            "workspace_id": "f1b02597-bced-481e-894c-8ed318ac0b70",
+            "external_user": null,
+            "finish_reason": "tool_calls",
+            "provider_name": "Baidu",
+            "tokens_prompt": 1026,
+            "cache_discount": null,
+            "generation_time": 851,
+            "num_media_prompt": null,
+            "tokens_completion": 57,
+            "web_search_engine": null,
+            "moderation_latency": null,
+            "num_search_results": null,
+            "provider_responses": [
+              {
+                "id": "as-mwwn2c0qeb",
+                "status": 200,
+                "is_byok": false,
+                "latency": 487,
+                "endpoint_id": "223c54e7-4db1-4098-980f-47741e7637ab",
+                "provider_name": "Baidu",
+                "model_permaslug": "deepseek/deepseek-v4-flash-20260731"
+              }
+            ],
+            "native_finish_reason": "tool_calls",
+            "native_tokens_cached": 0,
+            "native_tokens_prompt": 1405,
+            "num_media_completion": 0,
+            "num_input_audio_prompt": null,
+            "native_tokens_reasoning": 47,
+            "upstream_inference_cost": 0,
+            "native_tokens_completion": 106,
+            "response_cache_source_id": null,
+            "native_tokens_completion_images": null
+          },
+          "provenance": "openrouter_generation",
+          "generation_id": "gen-1795299810-eEOcnzSrPZYMWuRt1UbG"
+        }
+      }
+    },
+    {
+      "call_id": "e01eb80b-e49b-492f-8796-1d2a3cf4e6c0",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0027687,
+        "cost_usd": 0.00030474,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:23:32.384Z",
+        "settled_at": "2026-11-21T22:23:37.601Z"
+      },
+      "accounting": null
+    },
+    {
+      "call_id": "e437be4c-1fa0-4d4e-9349-e69d72e9055a",
+      "admission": {
+        "status": "settled",
+        "reserve_usd": 0.0030674,
+        "cost_usd": 0.00010103,
+        "provenance": {
+          "source": "chat_completions:body"
+        },
+        "created_at": "2026-11-21T22:23:37.638Z",
+        "settled_at": "2026-11-21T22:23:39.496Z"
+      },
+      "accounting": null
+    }
+  ],
+  "totals": {
+    "calls": 3,
+    "reserved_usd": 0,
+    "settled_usd": 0.00048158,
+    "uncertain_calls": 0
+  }
+}

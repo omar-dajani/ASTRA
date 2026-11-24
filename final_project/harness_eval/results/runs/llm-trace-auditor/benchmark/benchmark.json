@@ -1,0 +1,380 @@
+{
+  "plugin_version": "0.1.0",
+  "created": true,
+  "benchmark": {
+    "benchmark_id": "7cd2a717-3ef0-4413-a38f-1bb7e69e80c8",
+    "name": "astra",
+    "plugin": {
+      "id": "llm-trace-auditor",
+      "name": "LLM Trace Auditor",
+      "version": "0.1.0",
+      "sha256": "fcd3d1168754ea0c6798ce59623b977937731df2c51451bf7657041530faf895"
+    },
+    "task_id": "audit-trace",
+    "task_kind": "agent",
+    "publisher": {
+      "id": "3sJyqXQBrpAh9QxMkEAxBFAPLsPVHWg5",
+      "name": "Aneesha ",
+      "github": "aneesha2500"
+    },
+    "case_set_id": "42ba1d11359a0058a03969611f8579a8fd54323b038d26b8ee52e3990648899f",
+    "case_set_digest": "42ba1d11359a0058a03969611f8579a8fd54323b038d26b8ee52e3990648899f",
+    "digest": "d53b8776814e662f6488bd820d6248400f902d33e39f778ef6296fe1afc2c713",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "endpoint_profile": "openrouter",
+    "providers": [
+      "deepinfra",
+      "nebius"
+    ],
+    "limits": {
+      "cpus": 1,
+      "pids": 256,
+      "memory_mb": 1024,
+      "tmp_bytes": 67108864,
+      "build_files": 100000,
+      "max_cost_usd": 1.5,
+      "wall_time_ms": 600000,
+      "build_wall_ms": 600000,
+      "build_memory_mb": 3072,
+      "build_tmp_bytes": 536870912,
+      "internet_access": true,
+      "max_model_calls": 50,
+      "workspace_bytes": 268435456,
+      "workspace_files": 20000,
+      "build_output_bytes": 1073741824,
+      "max_output_tokens_per_call": 32768
+    },
+    "published_at": "2026-11-24T14:48:27.980Z",
+    "case_count": 3,
+    "answer_count": 3,
+    "refuse_count": 0
+  },
+  "publication": {
+    "name": "astra",
+    "plugin_id": "llm-trace-auditor",
+    "plugin_name": "LLM Trace Auditor",
+    "version": "0.1.0",
+    "package_sha256": "fcd3d1168754ea0c6798ce59623b977937731df2c51451bf7657041530faf895",
+    "task_id": "audit-trace",
+    "task": {
+      "kind": "agent",
+      "description": "Audit a LangChain run trace's latency, LLM calls, failures, tokens, cost and critical path",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "description": "A trace id, as list_traces gives it, e.g. trace-02-retry"
+          }
+        },
+        "required": [
+          "trace_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "trace_id": {
+            "type": "string",
+            "description": "A trace id, as list_traces gives it, e.g. trace-02-retry"
+          },
+          "root_run_id": {
+            "type": "string",
+            "description": "The run with no parent"
+          },
+          "run_count": {
+            "type": "integer",
+            "description": "How many runs the trace holds"
+          },
+          "total_latency_ms": {
+            "type": "integer",
+            "description": "The root run's end_ms minus its start_ms"
+          },
+          "llm_calls": {
+            "type": "integer",
+            "description": "How many runs have run_type llm, failed ones included"
+          },
+          "failed_run_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The ids of every run with status error, sorted"
+          },
+          "prompt_tokens": {
+            "type": "integer",
+            "description": "Prompt tokens summed over every llm run"
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "description": "Completion tokens summed over every llm run"
+          },
+          "cost_usd": {
+            "type": "number",
+            "description": "Sum over llm runs of the tokens times their model's price per million, rounded to 6 decimals"
+          },
+          "slowest_llm_run_id": {
+            "type": "string",
+            "description": "The llm run with the longest end_ms - start_ms; on a tie, the smallest id"
+          },
+          "critical_path": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Run ids from the root down: each step goes to the child that ends last (on a tie, the smallest id), until a run with no children"
+          },
+          "max_depth": {
+            "type": "integer",
+            "description": "The deepest run's depth, the root being 0"
+          }
+        },
+        "required": [
+          "trace_id",
+          "root_run_id",
+          "run_count",
+          "total_latency_ms",
+          "llm_calls",
+          "failed_run_ids",
+          "prompt_tokens",
+          "completion_tokens",
+          "cost_usd",
+          "slowest_llm_run_id",
+          "critical_path",
+          "max_depth"
+        ],
+        "additionalProperties": false
+      },
+      "tools": [
+        {
+          "name": "list_traces",
+          "description": "List the bundled LangChain run traces (trace id, description, number of runs)",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "contains": {
+                "type": "string",
+                "description": "Only traces whose id or description contains this text; empty for every trace"
+              }
+            },
+            "required": [
+              "contains"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "traces": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "trace_id": {
+                      "type": "string",
+                      "description": "A trace id, as list_traces gives it, e.g. trace-02-retry"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "What the trace shows"
+                    },
+                    "runs": {
+                      "type": "integer",
+                      "description": "How many runs the trace holds"
+                    }
+                  },
+                  "required": [
+                    "trace_id",
+                    "description",
+                    "runs"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The matching traces, by trace id"
+              }
+            },
+            "required": [
+              "traces"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        },
+        {
+          "name": "get_trace",
+          "description": "Return one trace's runs (id, parent, type, times, status, model, tokens) and its price table",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "trace_id": {
+                "type": "string",
+                "description": "A trace id, as list_traces gives it, e.g. trace-02-retry"
+              }
+            },
+            "required": [
+              "trace_id"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "trace_id": {
+                "type": "string",
+                "description": "A trace id, as list_traces gives it, e.g. trace-02-retry"
+              },
+              "description": {
+                "type": "string",
+                "description": "What the trace shows"
+              },
+              "prices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "description": "The model name, as llm runs give it"
+                    },
+                    "input_per_million": {
+                      "type": "number",
+                      "description": "USD per million prompt tokens"
+                    },
+                    "output_per_million": {
+                      "type": "number",
+                      "description": "USD per million completion tokens"
+                    }
+                  },
+                  "required": [
+                    "model",
+                    "input_per_million",
+                    "output_per_million"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "The price table recorded with the trace"
+              },
+              "runs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "A run id within the trace, e.g. run-07"
+                    },
+                    "parent_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The parent run's id, or null for the root"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The runnable's name"
+                    },
+                    "run_type": {
+                      "type": "string",
+                      "description": "chain, llm, retriever, prompt, parser or tool"
+                    },
+                    "start_ms": {
+                      "type": "integer",
+                      "description": "Start, in ms from the trace start"
+                    },
+                    "end_ms": {
+                      "type": "integer",
+                      "description": "End, in ms from the trace start"
+                    },
+                    "status": {
+                      "type": "string",
+                      "description": "success or error"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "The error, or empty"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "The model of an llm run, or empty"
+                    },
+                    "prompt_tokens": {
+                      "type": "integer",
+                      "description": "Prompt tokens of an llm run, else 0"
+                    },
+                    "completion_tokens": {
+                      "type": "integer",
+                      "description": "Completion tokens of an llm run, else 0"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "parent_id",
+                    "name",
+                    "run_type",
+                    "start_ms",
+                    "end_ms",
+                    "status",
+                    "error",
+                    "model",
+                    "prompt_tokens",
+                    "completion_tokens"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Every run, sorted by id (not in tree order)"
+              }
+            },
+            "required": [
+              "trace_id",
+              "description",
+              "prices",
+              "runs"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        }
+      ],
+      "egress_hosts": []
+    },
+    "cases": [
+      {
+        "case_id": "llm-trace-auditor-01",
+        "kind": "answer",
+        "prompt": "Audit the LLM trace trace-02-retry and report the problems in it.",
+        "arguments": {
+          "trace_id": "trace-02-retry"
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "llm-trace-auditor-02",
+        "kind": "answer",
+        "prompt": "Audit the LLM trace trace-05-judge and report the problems in it.",
+        "arguments": {
+          "trace_id": "trace-05-judge"
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "llm-trace-auditor-03",
+        "kind": "answer",
+        "prompt": "Audit the LLM trace trace-08-tie and report the problems in it.",
+        "arguments": {
+          "trace_id": "trace-08-tie"
+        },
+        "fixtures": null,
+        "expected_error": null
+      }
+    ],
+    "limits": {}
+  }
+}

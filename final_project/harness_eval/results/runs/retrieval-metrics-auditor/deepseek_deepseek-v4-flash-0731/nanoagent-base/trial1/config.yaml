@@ -1,0 +1,19 @@
+_ > step2_submit_run.SubmitConfig:
+server > nanoagent.uploaded.client.ServerConfig:
+  base_url: https://rush-lab.org
+  workspace_id: qsicB5hMcRxdFG3km2ix3FSSIDhgslIa
+  token_env: RUSH_SESSION_TOKEN
+action: submit
+source: /Users/aneeshanayak/Documents/final-project/harness_eval/build/nanoagent-base.zip
+reference: null
+plugin: retrieval-metrics-auditor
+plugin_version: 0.1.2
+benchmark: astra-deepseek_deepseek-v4-flash-0731
+policy: task_tools
+idempotency_key: astra-retrieval-metrics-auditor-deepseek_deepseek-v4-flash-0731-nanoagent-base-t1
+preview_id: null
+run_id: null
+case_id: null
+follow: true
+poll_seconds: 2.0
+follow_timeout: 3600.0

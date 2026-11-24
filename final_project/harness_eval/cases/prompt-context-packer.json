@@ -1,0 +1,21 @@
+{
+  "_": "step2_single_run.Cases",
+  "plugin": "prompt-context-packer",
+  "task": "pack-context",
+  "context": "Work the task with the plugin's tools, following the task's instructions, then submit the task's output.",
+  "answer": [
+    {
+      "query_id": "q02",
+      "skill_level": "beginner"
+    },
+    {
+      "query_id": "q05",
+      "skill_level": "intermediate"
+    },
+    {
+      "query_id": "q09",
+      "skill_level": "advanced"
+    }
+  ],
+  "refuse": []
+}

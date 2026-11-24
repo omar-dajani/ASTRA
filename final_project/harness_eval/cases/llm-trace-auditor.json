@@ -1,0 +1,18 @@
+{
+  "_": "step2_single_run.Cases",
+  "plugin": "llm-trace-auditor",
+  "task": "audit-trace",
+  "context": "Work the task with the plugin's tools, following the task's instructions, then submit the task's output.",
+  "answer": [
+    {
+      "trace_id": "trace-02-retry"
+    },
+    {
+      "trace_id": "trace-05-judge"
+    },
+    {
+      "trace_id": "trace-08-tie"
+    }
+  ],
+  "refuse": []
+}

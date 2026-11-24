@@ -1,0 +1,55 @@
+═══ 2026-11-24T16:09:48+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/retrieval-metrics-auditor/configs/trial3.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/retrieval-metrics-auditor/trial3 ═══
+queued run 9b54c90c-b0d7-40e5-9f3e-2e9780ff3f3c: rush astra --variant base on astra
+queued run 1fea910a-1149-4887-8d58-4f4ec89a2d17: rush astra --variant stop on astra
+queued run ec01d148-1cb8-4935-ae01-9012c31d2443: rush astra --variant minhash on astra
+Run 9b54c90c-b0d7-40e5-9f3e-2e9780ff3f3c (complete): rush astra --variant base on astra (retrieval-metrics-auditor @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 113,656
+  input tokens: 97,952
+  output tokens: 15,704
+  cache-read tokens: 64,512
+  cache-write tokens: 0
+  elapsed time: 196.707 s
+Verdicts
+  retrieval-metrics-auditor-01 #1: fail (answered)
+  retrieval-metrics-auditor-02 #1: pass (answered)
+  retrieval-metrics-auditor-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)
+Run 1fea910a-1149-4887-8d58-4f4ec89a2d17 (complete): rush astra --variant stop on astra (retrieval-metrics-auditor @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 87,631
+  input tokens: 70,114
+  output tokens: 17,517
+  cache-read tokens: 42,752
+  cache-write tokens: 0
+  elapsed time: 171.796 s
+Verdicts
+  retrieval-metrics-auditor-01 #1: fail (answered)
+  retrieval-metrics-auditor-02 #1: fail (answered)
+  retrieval-metrics-auditor-03 #1: fail (answered)
+Score (passed cases over scored cases)
+  0 (0 of 3 scored, 0 unscored of 3)
+Run ec01d148-1cb8-4935-ae01-9012c31d2443 (complete): rush astra --variant minhash on astra (retrieval-metrics-auditor @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 173,697
+  input tokens: 150,338
+  output tokens: 23,359
+  cache-read tokens: 115,200
+  cache-write tokens: 0
+  elapsed time: 242.484 s
+Verdicts
+  retrieval-metrics-auditor-01 #1: fail (answered)
+  retrieval-metrics-auditor-02 #1: fail (answered)
+  retrieval-metrics-auditor-03 #1: fail (answered)
+Score (passed cases over scored cases)
+  0 (0 of 3 scored, 0 unscored of 3)

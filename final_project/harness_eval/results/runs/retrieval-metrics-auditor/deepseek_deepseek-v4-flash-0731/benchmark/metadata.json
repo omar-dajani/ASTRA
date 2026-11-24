@@ -1,0 +1,24 @@
+{
+  "_": "slimconfig.runs.Metadata",
+  "argv": [
+    "/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step1_publish_benchmark.py",
+    "config=/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/configs/step1_publish_benchmark.yaml",
+    "home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/retrieval-metrics-auditor/deepseek_deepseek-v4-flash-0731/benchmark",
+    "--",
+    "cases=/Users/aneeshanayak/Documents/final-project/harness_eval/cases/retrieval-metrics-auditor.json",
+    "plugin_version=0.1.2",
+    "name=astra-deepseek_deepseek-v4-flash-0731",
+    "model=deepseek/deepseek-v4-flash-0731",
+    "endpoint_profile=openrouter",
+    "plugin_source=market"
+  ],
+  "cwd": "/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent",
+  "run_dir": "/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/retrieval-metrics-auditor/deepseek_deepseek-v4-flash-0731/benchmark",
+  "started": "2026-11-22T20:00:35+00:00",
+  "host": "HJ2GH6QN2L",
+  "git_commit": "cdc38b4941c9e2909673229c5fe8e81f45fb459d",
+  "git_dirty": false,
+  "layout": {
+    "benchmark.json": "PublishedBenchmark"
+  }
+}
