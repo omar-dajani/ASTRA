@@ -1,0 +1,19 @@
+═══ 2026-11-25T01:52:05+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/prompt-context-packer/configs/trial2.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/prompt-context-packer/trial2 ═══
+queued run 0fb4c177-5d5e-4eb5-8b40-e8f0fcff9b04: nanoagent on astra
+Run 0fb4c177-5d5e-4eb5-8b40-e8f0fcff9b04 (complete): nanoagent on astra (prompt-context-packer @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 82,532
+  input tokens: 75,787
+  output tokens: 6,745
+  cache-read tokens: 63,488
+  cache-write tokens: 0
+  elapsed time: 109.506 s
+Verdicts
+  prompt-context-packer-01 #1: pass (answered)
+  prompt-context-packer-02 #1: pass (answered)
+  prompt-context-packer-03 #1: fail (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)

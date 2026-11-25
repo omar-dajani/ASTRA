@@ -1,0 +1,14 @@
+_ > step2_submit_run.SubmitConfig:
+server > nanoagent.uploaded.client.ServerConfig:
+  base_url: https://rush-lab.org
+  workspace_id: qsicB5hMcRxdFG3km2ix3FSSIDhgslIa
+  token_env: RUSH_SESSION_TOKEN
+plugin: llm-trace-auditor
+plugin_version: 0.1.0
+benchmark: astra
+harnesses:
+- nanoagent
+idempotency_key: astra-llm-trace-auditor-t1
+follow: true
+poll_seconds: 2.0
+follow_timeout: 3600.0

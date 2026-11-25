@@ -1,0 +1,19 @@
+═══ 2026-11-25T02:03:12+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/mbpp-verified-solver/configs/trial3.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/mbpp-verified-solver/trial3 ═══
+queued run 5ad1a28f-c1df-42b5-bfa9-f5f9384c38e4: nanoagent on astra
+Run 5ad1a28f-c1df-42b5-bfa9-f5f9384c38e4 (complete): nanoagent on astra (mbpp-verified-solver @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 33,605
+  input tokens: 31,425
+  output tokens: 2,180
+  cache-read tokens: 26,624
+  cache-write tokens: 0
+  elapsed time: 86.852 s
+Verdicts
+  mbpp-verified-solver-01 #1: pass (answered)
+  mbpp-verified-solver-02 #1: pass (answered)
+  mbpp-verified-solver-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)

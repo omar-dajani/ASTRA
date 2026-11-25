@@ -1,0 +1,19 @@
+═══ 2026-11-25T01:38:40+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/retrieval-metrics-auditor/configs/trial1.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/retrieval-metrics-auditor/trial1 ═══
+queued run 27e69844-f660-4c2a-ab9b-4ddd50f66e06: nanoagent on astra
+Run 27e69844-f660-4c2a-ab9b-4ddd50f66e06 (complete): nanoagent on astra (retrieval-metrics-auditor @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 250,787
+  input tokens: 229,264
+  output tokens: 21,523
+  cache-read tokens: 186,880
+  cache-write tokens: 0
+  elapsed time: 280.566 s
+Verdicts
+  retrieval-metrics-auditor-01 #1: fail (answered)
+  retrieval-metrics-auditor-02 #1: fail (answered)
+  retrieval-metrics-auditor-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  0.3333333333333333 (1 of 3 scored, 0 unscored of 3)

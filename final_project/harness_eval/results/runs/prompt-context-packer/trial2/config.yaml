@@ -1,0 +1,16 @@
+_ > step2_submit_run.SubmitConfig:
+server > nanoagent.uploaded.client.ServerConfig:
+  base_url: https://rush-lab.org
+  workspace_id: qsicB5hMcRxdFG3km2ix3FSSIDhgslIa
+  token_env: RUSH_SESSION_TOKEN
+plugin: prompt-context-packer
+plugin_version: 0.1.2
+benchmark: astra
+harnesses:
+- rush astra --variant base
+- rush astra --variant stop
+- rush astra --variant minhash
+idempotency_key: astra-prompt-context-packer-t2
+follow: true
+poll_seconds: 2.0
+follow_timeout: 3600.0

@@ -1,0 +1,55 @@
+═══ 2026-11-25T00:44:32+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/prompt-context-packer/configs/trial3.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/runs/prompt-context-packer/trial3 ═══
+queued run a362c48a-74e0-4c78-82d1-4afdfbb8d338: rush astra --variant base on astra
+queued run 6148dec1-9d8b-4233-9fae-6461b2c77757: rush astra --variant stop on astra
+queued run 51810e45-7c9d-4b0c-93aa-d73b351e0cc0: rush astra --variant minhash on astra
+Run a362c48a-74e0-4c78-82d1-4afdfbb8d338 (complete): rush astra --variant base on astra (prompt-context-packer @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 104,818
+  input tokens: 93,175
+  output tokens: 11,643
+  cache-read tokens: 67,584
+  cache-write tokens: 0
+  elapsed time: 180.144 s
+Verdicts
+  prompt-context-packer-01 #1: fail (answered)
+  prompt-context-packer-02 #1: pass (answered)
+  prompt-context-packer-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)
+Run 6148dec1-9d8b-4233-9fae-6461b2c77757 (complete): rush astra --variant stop on astra (prompt-context-packer @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 58,398
+  input tokens: 50,326
+  output tokens: 8,072
+  cache-read tokens: 33,024
+  cache-write tokens: 0
+  elapsed time: 124.742 s
+Verdicts
+  prompt-context-packer-01 #1: pass (answered)
+  prompt-context-packer-02 #1: pass (answered)
+  prompt-context-packer-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)
+Run 51810e45-7c9d-4b0c-93aa-d73b351e0cc0 (complete): rush astra --variant minhash on astra (prompt-context-packer @ 0.1.2)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 130,883
+  input tokens: 118,418
+  output tokens: 12,465
+  cache-read tokens: 93,952
+  cache-write tokens: 0
+  elapsed time: 234.888 s
+Verdicts
+  prompt-context-packer-01 #1: pass (answered)
+  prompt-context-packer-02 #1: pass (answered)
+  prompt-context-packer-03 #1: fail (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)

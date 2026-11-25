@@ -1,0 +1,218 @@
+{
+  "plugin_version": "0.1.0",
+  "created": false,
+  "benchmark": {
+    "benchmark_id": "9e454f57-b637-41f1-86c8-2e541cdf5851",
+    "name": "astra",
+    "plugin": {
+      "id": "mbpp-concept-tagger",
+      "name": "MBPP Concept Tagger",
+      "version": "0.1.0",
+      "sha256": "f3f1b2276fbfb252c8f5efc42a92b9e574becf388cf15272485e5e0841113289"
+    },
+    "task_id": "tag-concepts",
+    "task_kind": "agent",
+    "publisher": {
+      "id": "3sJyqXQBrpAh9QxMkEAxBFAPLsPVHWg5",
+      "name": "Aneesha ",
+      "github": "aneesha2500"
+    },
+    "case_set_id": "04abc7f08a33bc8f37b883130507a94df3c4631a95946f0dd016a82a1660aee3",
+    "case_set_digest": "04abc7f08a33bc8f37b883130507a94df3c4631a95946f0dd016a82a1660aee3",
+    "digest": "91012d17ed73c989bd8e6bcd9169ccef19fc62e2b29a68347ecddb00cbbb2e7e",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "endpoint_profile": "openrouter",
+    "providers": [
+      "deepinfra",
+      "nebius"
+    ],
+    "limits": {
+      "cpus": 1,
+      "pids": 256,
+      "memory_mb": 1024,
+      "tmp_bytes": 67108864,
+      "build_files": 100000,
+      "max_cost_usd": 1.5,
+      "wall_time_ms": 600000,
+      "build_wall_ms": 600000,
+      "build_memory_mb": 3072,
+      "build_tmp_bytes": 536870912,
+      "internet_access": true,
+      "max_model_calls": 50,
+      "workspace_bytes": 268435456,
+      "workspace_files": 20000,
+      "build_output_bytes": 1073741824,
+      "max_output_tokens_per_call": 32768
+    },
+    "published_at": "2026-11-24T14:39:30.151Z",
+    "case_count": 3,
+    "answer_count": 3,
+    "refuse_count": 0
+  },
+  "publication": {
+    "name": "astra",
+    "plugin_id": "mbpp-concept-tagger",
+    "plugin_name": "MBPP Concept Tagger",
+    "version": "0.1.0",
+    "package_sha256": "f3f1b2276fbfb252c8f5efc42a92b9e574becf388cf15272485e5e0841113289",
+    "task_id": "tag-concepts",
+    "task": {
+      "kind": "agent",
+      "description": "Label MBPP solutions with the programming concepts they use, by fixed syntactic rules",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "1 to 5 distinct MBPP test-split task ids"
+          }
+        },
+        "required": [
+          "task_ids"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "integer",
+                  "description": "An MBPP test-split task id, 11 to 510"
+                },
+                "concepts": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "loop",
+                      "comprehension",
+                      "conditional",
+                      "recursion",
+                      "dict_or_set",
+                      "lambda",
+                      "regex",
+                      "class_def",
+                      "exception",
+                      "import"
+                    ]
+                  },
+                  "description": "Every concept whose rule the code meets, each once"
+                }
+              },
+              "required": [
+                "task_id",
+                "concepts"
+              ],
+              "additionalProperties": false
+            },
+            "description": "One label per task id, in the order given"
+          }
+        },
+        "required": [
+          "labels"
+        ],
+        "additionalProperties": false
+      },
+      "tools": [
+        {
+          "name": "get_snippet",
+          "description": "Return the problem statement and MBPP reference solution for a test-split task id",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              },
+              "text": {
+                "type": "string",
+                "description": "The problem statement the code solves"
+              },
+              "code": {
+                "type": "string",
+                "description": "MBPP's reference solution, the code to label"
+              }
+            },
+            "required": [
+              "task_id",
+              "text",
+              "code"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        }
+      ],
+      "egress_hosts": []
+    },
+    "cases": [
+      {
+        "case_id": "mbpp-concept-tagger-01",
+        "kind": "answer",
+        "prompt": "Tag the programming concepts of the MBPP problems with task ids 11, 40, 173, 367, 400.",
+        "arguments": {
+          "task_ids": [
+            11,
+            40,
+            173,
+            367,
+            400
+          ]
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "mbpp-concept-tagger-02",
+        "kind": "answer",
+        "prompt": "Tag the programming concepts of the MBPP problems with task ids 17, 95, 120.",
+        "arguments": {
+          "task_ids": [
+            17,
+            95,
+            120
+          ]
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "mbpp-concept-tagger-03",
+        "kind": "answer",
+        "prompt": "Tag the programming concepts of the MBPP problems with task ids 28, 31, 39, 61, 67.",
+        "arguments": {
+          "task_ids": [
+            28,
+            31,
+            39,
+            61,
+            67
+          ]
+        },
+        "fixtures": null,
+        "expected_error": null
+      }
+    ],
+    "limits": {}
+  }
+}

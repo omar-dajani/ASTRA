@@ -1,0 +1,284 @@
+{
+  "plugin_version": "0.1.0",
+  "created": false,
+  "benchmark": {
+    "benchmark_id": "e33f434e-a167-4e12-8ae3-acd4d2e19a5a",
+    "name": "astra",
+    "plugin": {
+      "id": "mbpp-verified-solver",
+      "name": "MBPP Verified Solver",
+      "version": "0.1.0",
+      "sha256": "1672caeeea5d19217c3605c82dc54d4bd8e9966c8a32948edd53049524fb7f7b"
+    },
+    "task_id": "solve-problem",
+    "task_kind": "agent",
+    "publisher": {
+      "id": "3sJyqXQBrpAh9QxMkEAxBFAPLsPVHWg5",
+      "name": "Aneesha ",
+      "github": "aneesha2500"
+    },
+    "case_set_id": "c26dee9a99501d15ffd87c2928d71b9a76c5214fc214ff4c5784d38d5b893b8f",
+    "case_set_digest": "c26dee9a99501d15ffd87c2928d71b9a76c5214fc214ff4c5784d38d5b893b8f",
+    "digest": "0cd117531afbad1e52b7b2862dd60b0db721ea92b5fc299fc438262b6d9337bf",
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "endpoint_profile": "openrouter",
+    "providers": [
+      "deepinfra",
+      "nebius"
+    ],
+    "limits": {
+      "cpus": 1,
+      "pids": 256,
+      "memory_mb": 1024,
+      "tmp_bytes": 67108864,
+      "build_files": 100000,
+      "max_cost_usd": 1.5,
+      "wall_time_ms": 600000,
+      "build_wall_ms": 600000,
+      "build_memory_mb": 3072,
+      "build_tmp_bytes": 536870912,
+      "internet_access": true,
+      "max_model_calls": 50,
+      "workspace_bytes": 268435456,
+      "workspace_files": 20000,
+      "build_output_bytes": 1073741824,
+      "max_output_tokens_per_call": 32768
+    },
+    "published_at": "2026-11-24T01:51:49.312Z",
+    "case_count": 3,
+    "answer_count": 3,
+    "refuse_count": 0
+  },
+  "publication": {
+    "name": "astra",
+    "plugin_id": "mbpp-verified-solver",
+    "plugin_name": "MBPP Verified Solver",
+    "version": "0.1.0",
+    "package_sha256": "1672caeeea5d19217c3605c82dc54d4bd8e9966c8a32948edd53049524fb7f7b",
+    "task_id": "solve-problem",
+    "task": {
+      "kind": "agent",
+      "description": "Write a Python solution to an MBPP problem that passes its official tests",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "integer",
+            "description": "An MBPP test-split task id, 11 to 510"
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "integer",
+            "description": "An MBPP test-split task id, 11 to 510"
+          },
+          "code": {
+            "type": "string",
+            "description": "Exactly the code the last passing run_tests call ran, character for character"
+          }
+        },
+        "required": [
+          "task_id",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "tools": [
+        {
+          "name": "get_problem",
+          "description": "Return an MBPP test-split problem's statement, entry-point name and assert tests",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              }
+            },
+            "required": [
+              "task_id"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              },
+              "text": {
+                "type": "string",
+                "description": "The problem statement, as MBPP words it"
+              },
+              "entry_point": {
+                "type": "string",
+                "description": "The name of the function the tests call"
+              },
+              "test_setup_code": {
+                "type": "string",
+                "description": "Code MBPP runs after the solution and before the tests (usually empty)"
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The problem's assert statements, in MBPP's order"
+              }
+            },
+            "required": [
+              "task_id",
+              "text",
+              "entry_point",
+              "test_setup_code",
+              "tests"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        },
+        {
+          "name": "run_tests",
+          "description": "Run Python code against the problem's official asserts in a time-limited child process and record the result",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              },
+              "code": {
+                "type": "string",
+                "description": "Python source defining the entry-point function (at most 20000 characters)"
+              }
+            },
+            "required": [
+              "task_id",
+              "code"
+            ],
+            "additionalProperties": false
+          },
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              },
+              "code_sha256": {
+                "type": "string",
+                "description": "The SHA-256 hex digest of the code's UTF-8 bytes"
+              },
+              "tests_sha256": {
+                "type": "string",
+                "description": "The SHA-256 hex digest of the problem's setup code and tests (see official_tests)"
+              },
+              "load_error": {
+                "type": "string",
+                "description": "Why the code could not be loaded, or empty when it loaded"
+              },
+              "passed": {
+                "type": "integer",
+                "description": "How many asserts held"
+              },
+              "total": {
+                "type": "integer",
+                "description": "How many asserts ran"
+              },
+              "all_passed": {
+                "type": "boolean",
+                "description": "Whether every assert held"
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "test": {
+                      "type": "string",
+                      "description": "The assert statement"
+                    },
+                    "passed": {
+                      "type": "boolean",
+                      "description": "Whether the assert held"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "Why it failed, or empty when it passed"
+                    }
+                  },
+                  "required": [
+                    "test",
+                    "passed",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "One result per assert, in order"
+              },
+              "record": {
+                "type": "string",
+                "description": "The run record, runs/<task_id>/<code_sha256>.json in the workspace"
+              }
+            },
+            "required": [
+              "task_id",
+              "code_sha256",
+              "tests_sha256",
+              "load_error",
+              "passed",
+              "total",
+              "all_passed",
+              "results",
+              "record"
+            ],
+            "additionalProperties": false
+          },
+          "writes": true
+        }
+      ],
+      "egress_hosts": []
+    },
+    "cases": [
+      {
+        "case_id": "mbpp-verified-solver-01",
+        "kind": "answer",
+        "prompt": "Solve MBPP problem 11: write a Python function that passes all of the problem's tests.",
+        "arguments": {
+          "task_id": 11
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "mbpp-verified-solver-02",
+        "kind": "answer",
+        "prompt": "Solve MBPP problem 367: write a Python function that passes all of the problem's tests.",
+        "arguments": {
+          "task_id": 367
+        },
+        "fixtures": null,
+        "expected_error": null
+      },
+      {
+        "case_id": "mbpp-verified-solver-03",
+        "kind": "answer",
+        "prompt": "Solve MBPP problem 113: write a Python function that passes all of the problem's tests.",
+        "arguments": {
+          "task_id": 113
+        },
+        "fixtures": null,
+        "expected_error": null
+      }
+    ],
+    "limits": {}
+  }
+}

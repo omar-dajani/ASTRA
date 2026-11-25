@@ -1,0 +1,19 @@
+═══ 2026-11-25T01:50:03+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/mbpp-concept-tagger/configs/trial2.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/mbpp-concept-tagger/trial2 ═══
+queued run fa3c4c01-0c13-4570-9a48-de47c81dbf29: nanoagent on astra
+Run fa3c4c01-0c13-4570-9a48-de47c81dbf29 (complete): nanoagent on astra (mbpp-concept-tagger @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 30,850
+  input tokens: 26,767
+  output tokens: 4,083
+  cache-read tokens: 18,688
+  cache-write tokens: 0
+  elapsed time: 81.364 s
+Verdicts
+  mbpp-concept-tagger-01 #1: fail (answered)
+  mbpp-concept-tagger-02 #1: pass (answered)
+  mbpp-concept-tagger-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  0.6666666666666666 (2 of 3 scored, 0 unscored of 3)

@@ -1,0 +1,19 @@
+═══ 2026-11-25T02:00:05+00:00 · /Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/examples/uploaded_benchmark/step2_submit_run.py config=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/llm-trace-auditor/configs/trial2.yaml home=/Users/aneeshanayak/Documents/final-project/harness_eval/results/reference/llm-trace-auditor/trial2 ═══
+queued run 574223c0-18cc-4cfb-a746-097b1be276c4: nanoagent on astra
+Run 574223c0-18cc-4cfb-a746-097b1be276c4 (complete): nanoagent on astra (llm-trace-auditor @ 0.1.0)
+  model: deepseek/deepseek-v4-flash-0731 via openrouter
+  limits: cpus 1, pids 256, memory_mb 1024, tmp_bytes 67108864, build_files 100000, max_cost_usd 1.5, wall_time_ms 600000, build_wall_ms 600000, build_memory_mb 3072, build_tmp_bytes 536870912, internet_access True, max_model_calls 50, workspace_bytes 268435456, workspace_files 20000, build_output_bytes 1073741824, max_output_tokens_per_call 32768
+  internet access: on, so model calls that bypass the gateway are unverified
+Primary metrics
+  total tokens: 69,166
+  input tokens: 59,238
+  output tokens: 9,928
+  cache-read tokens: 35,328
+  cache-write tokens: 0
+  elapsed time: 131.550 s
+Verdicts
+  llm-trace-auditor-01 #1: pass (answered)
+  llm-trace-auditor-02 #1: pass (answered)
+  llm-trace-auditor-03 #1: pass (answered)
+Score (passed cases over scored cases)
+  1 (3 of 3 scored, 0 unscored of 3)

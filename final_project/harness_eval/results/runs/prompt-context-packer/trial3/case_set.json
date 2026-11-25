@@ -1,0 +1,317 @@
+{
+  "_": "step2_submit_run.BenchmarkCaseSet",
+  "benchmark_id": "571e875f-3900-4bf0-a997-2f02fed8ae3a",
+  "name": "astra",
+  "plugin": {
+    "id": "prompt-context-packer",
+    "name": "Prompt Context Packer",
+    "version": "0.1.2",
+    "sha256": "24e434c3889076da9bba2bd24e789848f44addce79747c03c63de521460c64f8"
+  },
+  "task": {
+    "kind": "agent",
+    "egress_hosts": [],
+    "description": "Choose which retrieved examples go into an explanation prompt to get the most similarity within a token budget",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+        },
+        "skill_level": {
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "description": "The student's level; it sets the system prompt"
+        }
+      },
+      "required": [
+        "query_id",
+        "skill_level"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+        },
+        "skill_level": {
+          "type": "string",
+          "description": "The student's level, as given: beginner, intermediate or advanced"
+        },
+        "example_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The chosen examples in prompt order: most similar first, ties by example_id"
+        },
+        "path": {
+          "type": "string",
+          "description": "The rendered prompt file, exactly as render_prompt returned it"
+        },
+        "total_tokens": {
+          "type": "integer",
+          "description": "Tokens of the rendered prompt, as render_prompt returned it"
+        },
+        "similarity_sum": {
+          "type": "number",
+          "description": "The chosen examples' similarities summed, 3 decimals"
+        }
+      },
+      "required": [
+        "query_id",
+        "skill_level",
+        "example_ids",
+        "path",
+        "total_tokens",
+        "similarity_sum"
+      ],
+      "additionalProperties": false
+    },
+    "tools": [
+      {
+        "name": "list_candidates",
+        "description": "Return the student's code, the prompt's token budget and base size, and the retrieved example candidates with their similarity and token cost",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query_id": {
+              "type": "string",
+              "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+            },
+            "skill_level": {
+              "enum": [
+                "beginner",
+                "intermediate",
+                "advanced"
+              ],
+              "description": "The student's level; it sets the system prompt"
+            }
+          },
+          "required": [
+            "query_id",
+            "skill_level"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "query_id": {
+              "type": "string",
+              "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+            },
+            "skill_level": {
+              "enum": [
+                "beginner",
+                "intermediate",
+                "advanced"
+              ],
+              "description": "The student's level"
+            },
+            "student_code": {
+              "type": "string",
+              "description": "The code the prompt asks the model to explain"
+            },
+            "budget_tokens": {
+              "type": "integer",
+              "description": "The most tokens the whole prompt may have"
+            },
+            "base_tokens": {
+              "type": "integer",
+              "description": "Tokens of the prompt with no examples (system prompt, student's code, request) at this skill level"
+            },
+            "min_similarity": {
+              "type": "number",
+              "description": "Examples below this similarity may not be used"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "example_id": {
+                    "type": "string",
+                    "description": "The example's id, e.g. mbpp-602"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "The task the example solves"
+                  },
+                  "similarity": {
+                    "type": "number",
+                    "description": "Jaccard similarity of AST 4-shingles with the student's code, 3 decimals"
+                  },
+                  "tokens": {
+                    "type": "integer",
+                    "description": "Tokens this example's block adds to the prompt"
+                  }
+                },
+                "required": [
+                  "example_id",
+                  "description",
+                  "similarity",
+                  "tokens"
+                ],
+                "additionalProperties": false
+              },
+              "description": "The retrieved examples, most similar first"
+            }
+          },
+          "required": [
+            "query_id",
+            "skill_level",
+            "student_code",
+            "budget_tokens",
+            "base_tokens",
+            "min_similarity",
+            "candidates"
+          ],
+          "additionalProperties": false
+        },
+        "writes": true
+      },
+      {
+        "name": "render_prompt",
+        "description": "Write the explanation prompt with the given examples, in the given order, to prompts/<query_id>-<skill_level>.md and report its tokens",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query_id": {
+              "type": "string",
+              "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+            },
+            "skill_level": {
+              "enum": [
+                "beginner",
+                "intermediate",
+                "advanced"
+              ],
+              "description": "The student's level"
+            },
+            "example_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The examples to include, in the order they should appear"
+            }
+          },
+          "required": [
+            "query_id",
+            "skill_level",
+            "example_ids"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "query_id": {
+              "type": "string",
+              "description": "A query id, e.g. q01 (the student's code is an MBPP test problem)"
+            },
+            "skill_level": {
+              "enum": [
+                "beginner",
+                "intermediate",
+                "advanced"
+              ],
+              "description": "The student's level"
+            },
+            "path": {
+              "type": "string",
+              "description": "The prompt file, prompts/<query_id>-<skill_level>.md in the workspace"
+            },
+            "example_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "The examples included, in prompt order"
+            },
+            "total_tokens": {
+              "type": "integer",
+              "description": "Tokens of the whole rendered prompt"
+            },
+            "budget_tokens": {
+              "type": "integer",
+              "description": "The most tokens the whole prompt may have"
+            },
+            "within_budget": {
+              "type": "boolean",
+              "description": "Whether total_tokens is at most budget_tokens"
+            },
+            "similarity_sum": {
+              "type": "number",
+              "description": "The included examples' similarities summed, 3 decimals"
+            }
+          },
+          "required": [
+            "query_id",
+            "skill_level",
+            "path",
+            "example_ids",
+            "total_tokens",
+            "budget_tokens",
+            "within_budget",
+            "similarity_sum"
+          ],
+          "additionalProperties": false
+        },
+        "writes": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "prompt-context-packer-01",
+      "position": 0,
+      "kind": "answer",
+      "prompt": "Pack the prompt context for query q02 at the beginner skill level.",
+      "prompt_sha256": "c09f16a35629655b0a3f28084fb63f576c5d405c4fc538059b7977063546f256",
+      "arguments": {
+        "query_id": "q02",
+        "skill_level": "beginner"
+      },
+      "expected_error": null,
+      "content_digest": "196a3a31472bbc9d7931efeceb504d1c19d2a1ad77653cdce40e29de8d95f504",
+      "fixtures": null
+    },
+    {
+      "case_id": "prompt-context-packer-02",
+      "position": 1,
+      "kind": "answer",
+      "prompt": "Pack the prompt context for query q05 at the intermediate skill level.",
+      "prompt_sha256": "8b3661d8953716dd935c617107aedb0c26a50bc4dd099f5ba9a1a9a9d0d9295c",
+      "arguments": {
+        "query_id": "q05",
+        "skill_level": "intermediate"
+      },
+      "expected_error": null,
+      "content_digest": "a386713faf2f801a2bab29fa52f09a5aac6d1081026f97a67600d0858a6a5390",
+      "fixtures": null
+    },
+    {
+      "case_id": "prompt-context-packer-03",
+      "position": 2,
+      "kind": "answer",
+      "prompt": "Pack the prompt context for query q09 at the advanced skill level.",
+      "prompt_sha256": "056f5617dca22bdf018f9dad4251d35b3ef73db272deb9925ec42f54fe4b9f6b",
+      "arguments": {
+        "query_id": "q09",
+        "skill_level": "advanced"
+      },
+      "expected_error": null,
+      "content_digest": "3ef8984381a1c6bb23d2b183db4dc60293f367c018457b9baed2b6dfb2d213c1",
+      "fixtures": null
+    }
+  ]
+}
