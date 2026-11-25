@@ -17,7 +17,7 @@ The code is in our NanoAgent fork: https://github.com/aneesha2500/nanoagent/tree
 
 ![Input tokens per case](results/input_tokens.png)
 
-The stop rule cut input tokens by 18% to 66% on four of the five tasks, with pass rates within one case of the baseline.
+The stop rule cut input tokens by 15% to 66% on four of the five tasks, with pass rates within one case of the baseline.
 The MinHash filter never fired: in 817 tool results no result repeated an earlier one, and the five near repeats were too
 short to compress. `results/summary.csv` has every number; the report explains them.
 

@@ -301,43 +301,43 @@
       ],
       "metrics": {
         "total_tokens": {
-          "total": 15296,
-          "missing_attempts": 1
+          "total": 27195,
+          "missing_attempts": 0
         },
         "input_tokens": {
-          "total": 14321,
-          "missing_attempts": 1
+          "total": 25383,
+          "missing_attempts": 0
         },
         "output_tokens": {
-          "total": 975,
-          "missing_attempts": 1
+          "total": 1812,
+          "missing_attempts": 0
         },
         "cache_read_tokens": {
-          "total": 11776,
-          "missing_attempts": 1
+          "total": 15616,
+          "missing_attempts": 0
         },
         "cache_write_tokens": {
           "total": 0,
-          "missing_attempts": 1
+          "missing_attempts": 0
         },
         "elapsed_ms": {
-          "total": 50148,
-          "missing_attempts": 1
+          "total": 86992,
+          "missing_attempts": 0
         },
         "tool_calls": {
-          "total": 12,
-          "missing_attempts": 1
+          "total": 20,
+          "missing_attempts": 0
         }
       },
       "score": {
-        "value": null,
-        "passed": 2,
-        "scored": 2,
+        "value": 1,
+        "passed": 3,
+        "scored": 3,
         "total": 3,
-        "unscored": 1,
+        "unscored": 0,
         "verifier_errors": 0,
         "complete": true,
-        "unavailable_reason": "worker_error"
+        "unavailable_reason": null
       },
       "attempts": [
         {
@@ -446,6 +446,71 @@
           "sealed": true,
           "coverage": {},
           "metrics": {}
+        },
+        {
+          "case_id": "mbpp-verified-solver-02",
+          "attempt_id": "8cf86f96-e440-4067-8d4d-3a707c659809",
+          "attempt_no": 4,
+          "state": "final",
+          "execution_status": "answered",
+          "verdict": "pass",
+          "explanation": null,
+          "verifier_error": null,
+          "checks": null,
+          "sealed": true,
+          "coverage": {
+            "status": "complete",
+            "reasons": [],
+            "redacted": [],
+            "rejected": [],
+            "truncated": [],
+            "loss_reasons": [],
+            "missing_sources": [],
+            "expected_sources": [
+              "worker",
+              "gateway",
+              "process",
+              "tool_broker"
+            ],
+            "observed_sources": [
+              "gateway",
+              "process",
+              "tool_broker",
+              "worker"
+            ],
+            "collector_complete": true
+          },
+          "metrics": {
+            "cpu_ns": 3376631082,
+            "elapsed_ms": 36844,
+            "elapsed_ns": 36843563500,
+            "tool_calls": 8,
+            "model_calls": 5,
+            "estimated_ns": null,
+            "input_tokens": 11062,
+            "total_tokens": 11899,
+            "missing_calls": {
+              "input": 0,
+              "total": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "no_request_ns": 25792252876,
+            "output_tokens": 837,
+            "timing_method": {
+              "id": "rush-timing/1",
+              "clock_tolerance_ns": 1000000,
+              "reference_tokens_per_second": 100
+            },
+            "usage_complete": true,
+            "outside_waits_ns": null,
+            "cache_read_tokens": 3840,
+            "cache_write_tokens": 0,
+            "tool_calls_complete": true,
+            "estimated_ns_unknown": "dependency evidence is incomplete",
+            "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+          }
         },
         {
           "case_id": "mbpp-verified-solver-03",
@@ -560,43 +625,43 @@
       ],
       "metrics": {
         "total_tokens": {
-          "total": 22254,
-          "missing_attempts": 2
+          "total": 38378,
+          "missing_attempts": 1
         },
         "input_tokens": {
-          "total": 20978,
-          "missing_attempts": 2
+          "total": 35890,
+          "missing_attempts": 1
         },
         "output_tokens": {
-          "total": 1276,
-          "missing_attempts": 2
+          "total": 2488,
+          "missing_attempts": 1
         },
         "cache_read_tokens": {
-          "total": 14336,
-          "missing_attempts": 2
+          "total": 20736,
+          "missing_attempts": 1
         },
         "cache_write_tokens": {
           "total": 0,
-          "missing_attempts": 2
+          "missing_attempts": 1
         },
         "elapsed_ms": {
-          "total": 74663,
-          "missing_attempts": 1
+          "total": 109182,
+          "missing_attempts": 0
         },
         "tool_calls": {
-          "total": 13,
-          "missing_attempts": 1
+          "total": 21,
+          "missing_attempts": 0
         }
       },
       "score": {
-        "value": null,
-        "passed": 2,
-        "scored": 2,
+        "value": 1,
+        "passed": 3,
+        "scored": 3,
         "total": 3,
-        "unscored": 1,
+        "unscored": 0,
         "verifier_errors": 0,
         "complete": true,
-        "unavailable_reason": "worker_error"
+        "unavailable_reason": null
       },
       "attempts": [
         {
@@ -705,6 +770,71 @@
           "sealed": true,
           "coverage": {},
           "metrics": {}
+        },
+        {
+          "case_id": "mbpp-verified-solver-02",
+          "attempt_id": "4c321723-5148-403e-8978-51c2cea15bbe",
+          "attempt_no": 4,
+          "state": "final",
+          "execution_status": "answered",
+          "verdict": "pass",
+          "explanation": null,
+          "verifier_error": null,
+          "checks": null,
+          "sealed": true,
+          "coverage": {
+            "status": "complete",
+            "reasons": [],
+            "redacted": [],
+            "rejected": [],
+            "truncated": [],
+            "loss_reasons": [],
+            "missing_sources": [],
+            "expected_sources": [
+              "worker",
+              "gateway",
+              "process",
+              "tool_broker"
+            ],
+            "observed_sources": [
+              "gateway",
+              "process",
+              "tool_broker",
+              "worker"
+            ],
+            "collector_complete": true
+          },
+          "metrics": {
+            "cpu_ns": 3029303666,
+            "elapsed_ms": 34519,
+            "elapsed_ns": 34519223875,
+            "tool_calls": 8,
+            "model_calls": 6,
+            "estimated_ns": null,
+            "input_tokens": 14912,
+            "total_tokens": 16124,
+            "missing_calls": {
+              "input": 0,
+              "total": 0,
+              "output": 0,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "no_request_ns": 22377615460,
+            "output_tokens": 1212,
+            "timing_method": {
+              "id": "rush-timing/1",
+              "clock_tolerance_ns": 1000000,
+              "reference_tokens_per_second": 100
+            },
+            "usage_complete": true,
+            "outside_waits_ns": null,
+            "cache_read_tokens": 6400,
+            "cache_write_tokens": 0,
+            "tool_calls_complete": true,
+            "estimated_ns_unknown": "dependency evidence is incomplete",
+            "outside_waits_ns_unknown": "wait or branch coverage is incomplete"
+          }
         },
         {
           "case_id": "mbpp-verified-solver-03",

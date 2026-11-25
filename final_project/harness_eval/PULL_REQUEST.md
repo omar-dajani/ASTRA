@@ -30,8 +30,8 @@ worker. Mean per case:
 | Task | Variant | Passed | Input tokens | Model calls | Time (s) | Input vs. base |
 |---|---|---|---|---|---|---|
 | solve-problem | base | 9/9 | 10,025 | 5.1 | 28.5 | |
-| | stop | 8/8 | 8,219 | 4.2 | 25.6 | -18% |
-| | minhash | 8/8 | 11,057 | 5.6 | 31.3 | +10% |
+| | stop | 9/9 | 8,535 | 4.3 | 26.9 | -15% |
+| | minhash | 9/9 | 11,485 | 5.7 | 31.7 | +15% |
 | tag-concepts | base | 9/9 | 12,565 | 4.7 | 34.0 | |
 | | stop | 8/9 | 4,298 | 2.3 | 23.2 | -66% |
 | | minhash | 7/9 | 11,388 | 4.3 | 34.6 | -9% |
