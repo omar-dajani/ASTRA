@@ -1,0 +1,177 @@
+{
+  "_": "step2_submit_run.BenchmarkCaseSet",
+  "benchmark_id": "9e454f57-b637-41f1-86c8-2e541cdf5851",
+  "name": "astra",
+  "plugin": {
+    "id": "mbpp-concept-tagger",
+    "name": "MBPP Concept Tagger",
+    "version": "0.1.0",
+    "sha256": "f3f1b2276fbfb252c8f5efc42a92b9e574becf388cf15272485e5e0841113289"
+  },
+  "task": {
+    "kind": "agent",
+    "egress_hosts": [],
+    "description": "Label MBPP solutions with the programming concepts they use, by fixed syntactic rules",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "task_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "1 to 5 distinct MBPP test-split task ids"
+        }
+      },
+      "required": [
+        "task_ids"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "integer",
+                "description": "An MBPP test-split task id, 11 to 510"
+              },
+              "concepts": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "loop",
+                    "comprehension",
+                    "conditional",
+                    "recursion",
+                    "dict_or_set",
+                    "lambda",
+                    "regex",
+                    "class_def",
+                    "exception",
+                    "import"
+                  ]
+                },
+                "description": "Every concept whose rule the code meets, each once"
+              }
+            },
+            "required": [
+              "task_id",
+              "concepts"
+            ],
+            "additionalProperties": false
+          },
+          "description": "One label per task id, in the order given"
+        }
+      },
+      "required": [
+        "labels"
+      ],
+      "additionalProperties": false
+    },
+    "tools": [
+      {
+        "name": "get_snippet",
+        "description": "Return the problem statement and MBPP reference solution for a test-split task id",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "description": "An MBPP test-split task id, 11 to 510"
+            }
+          },
+          "required": [
+            "task_id"
+          ],
+          "additionalProperties": false
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "description": "An MBPP test-split task id, 11 to 510"
+            },
+            "text": {
+              "type": "string",
+              "description": "The problem statement the code solves"
+            },
+            "code": {
+              "type": "string",
+              "description": "MBPP's reference solution, the code to label"
+            }
+          },
+          "required": [
+            "task_id",
+            "text",
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        "writes": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "mbpp-concept-tagger-01",
+      "position": 0,
+      "kind": "answer",
+      "prompt": "Tag the programming concepts of the MBPP problems with task ids 11, 40, 173, 367, 400.",
+      "prompt_sha256": "05dc259e45004272dd16321351858d241148a95af2eca3de789103218176e781",
+      "arguments": {
+        "task_ids": [
+          11,
+          40,
+          173,
+          367,
+          400
+        ]
+      },
+      "expected_error": null,
+      "content_digest": "9c8e1dc6901289d7f1d8656bcb4d37f727f7f890581039c37007afc4062caae8",
+      "fixtures": null
+    },
+    {
+      "case_id": "mbpp-concept-tagger-02",
+      "position": 1,
+      "kind": "answer",
+      "prompt": "Tag the programming concepts of the MBPP problems with task ids 17, 95, 120.",
+      "prompt_sha256": "08b37b956adef3397bd858887248dffba5b160645d2d1f3c3e67ea88199d6054",
+      "arguments": {
+        "task_ids": [
+          17,
+          95,
+          120
+        ]
+      },
+      "expected_error": null,
+      "content_digest": "7da1cb5955acabdd095ccaff8408f027a099bb498ebc1ca1965cd7af75209e35",
+      "fixtures": null
+    },
+    {
+      "case_id": "mbpp-concept-tagger-03",
+      "position": 2,
+      "kind": "answer",
+      "prompt": "Tag the programming concepts of the MBPP problems with task ids 28, 31, 39, 61, 67.",
+      "prompt_sha256": "438f7691164469a2e0509d0da387d2fed29de7924777dc5e627efe36379b94f2",
+      "arguments": {
+        "task_ids": [
+          28,
+          31,
+          39,
+          61,
+          67
+        ]
+      },
+      "expected_error": null,
+      "content_digest": "9d3f6db4c57f878481db2c1418c7342ef380922ad9dbf1973e14120e5b1d86fe",
+      "fixtures": null
+    }
+  ]
+}
