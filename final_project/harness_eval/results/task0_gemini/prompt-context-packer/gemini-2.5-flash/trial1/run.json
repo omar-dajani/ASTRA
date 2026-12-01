@@ -1,0 +1,24 @@
+{
+  "plugin": "prompt-context-packer",
+  "plugin_version": "0.1.2",
+  "task": "pack-context",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "query_id": "q02",
+    "skill_level": "beginner"
+  },
+  "success": false,
+  "score": 0.0,
+  "message": "TaskNotSubmitted: the agent ended task 'pack-context' without calling submit",
+  "error": "TaskNotSubmitted: the agent ended task 'pack-context' without calling submit",
+  "stop_reason": "answer",
+  "model_calls": 2,
+  "input_tokens": 2165,
+  "cached_tokens": 0,
+  "output_tokens": 346,
+  "reasoning_tokens": null,
+  "latency_s": 37.4,
+  "tools": [
+    "list_candidates"
+  ]
+}

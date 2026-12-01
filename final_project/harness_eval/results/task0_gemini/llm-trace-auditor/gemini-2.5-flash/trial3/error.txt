@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/../../harness_eval/task0_gemini.py", line 115, in run_one
+    outcome = asyncio.run(run_task(manifest, task, arguments, workspace, make_agent=make_agent, make_decider=None,
+                                   timeout=TOOL_TIMEOUT_S, on_event=on_event, stage=lambda folder: None))
+  File "/Users/aneeshanayak/anaconda3/lib/python3.14/asyncio/runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Users/aneeshanayak/anaconda3/lib/python3.14/asyncio/runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/aneeshanayak/anaconda3/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/src/nanoagent/plugin/tasks.py", line 199, in run_task
+    return await _run(manifest, task, arguments, workspace, make_agent, make_decider, timeout, on_event, stage, graph, pinned_reference)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aneeshanayak/Documents/final-project/nanoagent/nanoagent/src/nanoagent/plugin/tasks.py", line 266, in _run
+    raise TaskNotSubmitted(f"the agent ended task {task.id!r} without calling {SUBMIT}")
+nanoagent.plugin.tasks.TaskNotSubmitted: the agent ended task 'audit-trace' without calling submit

@@ -1,0 +1,24 @@
+{
+  "plugin": "llm-trace-auditor",
+  "plugin_version": "0.1.1",
+  "task": "audit-trace",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "trace_id": "trace-05-judge"
+  },
+  "success": true,
+  "score": 1.0,
+  "message": "all 11 audited fields match",
+  "error": null,
+  "stop_reason": "answer",
+  "model_calls": 3,
+  "input_tokens": 5504,
+  "cached_tokens": 1720,
+  "output_tokens": 7294,
+  "reasoning_tokens": null,
+  "latency_s": 36.5,
+  "tools": [
+    "get_trace",
+    "submit"
+  ]
+}

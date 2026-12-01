@@ -1,0 +1,23 @@
+{
+  "plugin": "retrieval-metrics-auditor",
+  "plugin_version": "0.1.2",
+  "task": "audit-run",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "run_id": "run-02-lsh-ast-t05"
+  },
+  "success": false,
+  "score": 0.0,
+  "message": "TaskNotSubmitted: the agent ended task 'audit-run' without calling submit",
+  "error": "TaskNotSubmitted: the agent ended task 'audit-run' without calling submit",
+  "stop_reason": "answer",
+  "model_calls": 2,
+  "input_tokens": 3033,
+  "cached_tokens": 0,
+  "output_tokens": 529,
+  "reasoning_tokens": null,
+  "latency_s": 27.9,
+  "tools": [
+    "score_queries"
+  ]
+}

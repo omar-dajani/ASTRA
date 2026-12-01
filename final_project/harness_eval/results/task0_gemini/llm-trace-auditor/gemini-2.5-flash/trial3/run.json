@@ -1,0 +1,23 @@
+{
+  "plugin": "llm-trace-auditor",
+  "plugin_version": "0.1.1",
+  "task": "audit-trace",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "trace_id": "trace-05-judge"
+  },
+  "success": false,
+  "score": 0.0,
+  "message": "TaskNotSubmitted: the agent ended task 'audit-trace' without calling submit",
+  "error": "TaskNotSubmitted: the agent ended task 'audit-trace' without calling submit",
+  "stop_reason": "answer",
+  "model_calls": 2,
+  "input_tokens": 3197,
+  "cached_tokens": 0,
+  "output_tokens": 581,
+  "reasoning_tokens": null,
+  "latency_s": 35.0,
+  "tools": [
+    "get_trace"
+  ]
+}

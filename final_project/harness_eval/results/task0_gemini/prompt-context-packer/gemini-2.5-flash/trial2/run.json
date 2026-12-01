@@ -1,0 +1,26 @@
+{
+  "plugin": "prompt-context-packer",
+  "plugin_version": "0.1.2",
+  "task": "pack-context",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "query_id": "q02",
+    "skill_level": "beginner"
+  },
+  "success": true,
+  "score": 1.0,
+  "message": "the best selection: similarity sum 0.631 in 320 tokens",
+  "error": null,
+  "stop_reason": "answer",
+  "model_calls": 4,
+  "input_tokens": 5329,
+  "cached_tokens": 0,
+  "output_tokens": 7567,
+  "reasoning_tokens": null,
+  "latency_s": 30.4,
+  "tools": [
+    "list_candidates",
+    "render_prompt",
+    "submit"
+  ]
+}

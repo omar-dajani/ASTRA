@@ -1,0 +1,25 @@
+{
+  "plugin": "mbpp-verified-solver",
+  "plugin_version": "0.1.1",
+  "task": "solve-problem",
+  "model": "gemini-2.5-flash",
+  "arguments": {
+    "task_id": 11
+  },
+  "success": true,
+  "score": 1.0,
+  "message": "all 3 official asserts pass",
+  "error": null,
+  "stop_reason": "answer",
+  "model_calls": 4,
+  "input_tokens": 3842,
+  "cached_tokens": 0,
+  "output_tokens": 1984,
+  "reasoning_tokens": null,
+  "latency_s": 13.1,
+  "tools": [
+    "get_problem",
+    "run_tests",
+    "submit"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "valid": false,
+  "score": 0.0,
+  "message": "TaskNotSubmitted: the agent ended task 'audit-trace' without calling submit",
+  "details": {}
+}

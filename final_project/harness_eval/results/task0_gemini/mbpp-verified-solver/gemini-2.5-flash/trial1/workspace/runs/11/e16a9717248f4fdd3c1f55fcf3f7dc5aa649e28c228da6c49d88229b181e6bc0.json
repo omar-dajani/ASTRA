@@ -1,0 +1,26 @@
+{
+  "all_passed": true,
+  "code_sha256": "e16a9717248f4fdd3c1f55fcf3f7dc5aa649e28c228da6c49d88229b181e6bc0",
+  "load_error": "",
+  "passed": 3,
+  "results": [
+    {
+      "error": "",
+      "passed": true,
+      "test": "assert remove_Occ(\"hello\",\"l\") == \"heo\""
+    },
+    {
+      "error": "",
+      "passed": true,
+      "test": "assert remove_Occ(\"abcda\",\"a\") == \"bcd\""
+    },
+    {
+      "error": "",
+      "passed": true,
+      "test": "assert remove_Occ(\"PHP\",\"P\") == \"H\""
+    }
+  ],
+  "task_id": 11,
+  "tests_sha256": "421bcb299f322bb6b0cbf71d1b98e2f7c6fc6521440b35f470a3096ce31aae6c",
+  "total": 3
+}
